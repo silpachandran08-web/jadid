@@ -1,0 +1,7 @@
+# macOS
+.DS_Store
+
+# Raw source media & legacy reference exports (already processed into lightweight WebP assets/)
+*.mp4
+WhatsApp Image*.jpeg
+stitch_factory_jadid_luxury_b2b_hospitality_sugar_packaging/

@@ -1,0 +1,425 @@
+/* ==========================================================================
+   Factory Jadid For Packaging (FJ) — Botanical Atelier Design System
+   Cinematic Scrollytelling & Luxury Hospitality B2B Stylesheet
+   ========================================================================== */
+
+:root {
+  /* Botanical Atelier Palette */
+  --surface: #fcf9f3;
+  --surface-low: #f6f3ed;
+  --surface-high: #ebe8e2;
+  --linen: #ede6da;
+  --alabaster: #f7f4ee;
+  --botanical-dark: #07241a;
+  --botanical-charcoal: #171d1a;
+  --emerald: #1e3a2f;
+  --emerald-deep: #032017;
+  --demerara-gold: #c49a52;
+  --gold-soft: #ffdeab;
+  --gold-dim: #edbf73;
+  --warm-sand: #d6c7b2;
+  --deep-navy: #1a2744;
+  --packaging-teal: #2b7f8c;
+  --burnt-orange: #e85d04;
+  --ink-primary: #1c1c18;
+  --ink-muted: #5a625d;
+  --outline-hairline: rgba(23, 29, 26, 0.12);
+  --glass-dark: rgba(7, 36, 26, 0.68);
+  --glass-border: rgba(255, 222, 171, 0.22);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--botanical-dark);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--surface);
+  color: var(--ink-primary);
+  overflow-x: hidden;
+}
+
+/* Arabic typography pairing when RTL active */
+html[dir="rtl"] body,
+.font-arabic {
+  font-family: "Tajawal", "Plus Jakarta Sans", sans-serif;
+}
+
+html[dir="rtl"] h1,
+html[dir="rtl"] h2,
+html[dir="rtl"] h3,
+html[dir="rtl"] .font-serif-editorial {
+  font-family: "Tajawal", "Playfair Display", serif;
+  letter-spacing: 0 !important;
+}
+
+/* Editorial Display & Serif Helpers */
+.font-serif-editorial {
+  font-family: "Playfair Display", Georgia, serif;
+}
+
+.font-sans-body {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.font-tech-label {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   Sticky Scrollytelling Cinema Stage
+   ========================================================================== */
+
+.journey-stage {
+  position: relative;
+  height: 620vh;
+  background-color: var(--emerald-deep);
+}
+
+.journey-sticky {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background-color: var(--emerald-deep);
+  isolation: isolate;
+}
+
+#scroll-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  background-color: var(--emerald-deep);
+  transform: translateZ(0);
+  will-change: contents;
+  image-rendering: auto;
+}
+
+/* Tack-sharp HD opening hero image that cross-dissolves seamlessly into the scroll film */
+#hero-sharp-backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 2;
+  pointer-events: none;
+  will-change: opacity, transform;
+  transform: translateZ(0);
+}
+
+/* Subtle cinematic edge & bottom vignette so floating glass typography stays razor-legible without dulling crystal clarity */
+.cinema-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  background:
+    linear-gradient(180deg, rgba(3, 32, 23, 0.52) 0%, rgba(3, 32, 23, 0.08) 22%, rgba(3, 32, 23, 0.06) 72%, rgba(3, 32, 23, 0.72) 100%),
+    radial-gradient(ellipse at center, rgba(3, 32, 23, 0) 52%, rgba(3, 32, 23, 0.42) 100%);
+}
+
+/* Left editorial readability scrim that smoothly modulates per beat */
+.cinema-scrim-left {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 6;
+  background: linear-gradient(90deg, rgba(3, 32, 23, 0.72) 0%, rgba(3, 32, 23, 0.36) 40%, rgba(3, 32, 23, 0) 70%);
+  transition: opacity 0.35s ease;
+}
+
+html[dir="rtl"] .cinema-scrim-left {
+  background: linear-gradient(270deg, rgba(3, 32, 23, 0.72) 0%, rgba(3, 32, 23, 0.36) 40%, rgba(3, 32, 23, 0) 70%);
+}
+
+/* Narrative Beats Layer */
+.beat-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  will-change: opacity, transform;
+}
+
+.beat-layer.is-interactive {
+  pointer-events: auto;
+}
+
+/* Frosted Glass Botanical Atelier Card */
+.glass-card-dark {
+  background: rgba(7, 36, 26, 0.68);
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+  border: 1px solid rgba(255, 222, 171, 0.22);
+  box-shadow: 0 24px 60px -16px rgba(0, 0, 0, 0.45);
+}
+
+.glass-pill-dark {
+  background: rgba(7, 36, 26, 0.56);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 222, 171, 0.25);
+}
+
+.glass-nav {
+  background: rgba(252, 249, 243, 0.86);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid rgba(214, 199, 178, 0.7);
+  box-shadow: 0 12px 32px -10px rgba(23, 29, 26, 0.1);
+  transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease;
+}
+
+.glass-nav.on-dark {
+  background: rgba(7, 36, 26, 0.68);
+  border-color: rgba(255, 222, 171, 0.22);
+  box-shadow: 0 12px 32px -10px rgba(0, 0, 0, 0.35);
+}
+
+/* Explicit deterministic nav contrast on light vs dark sections */
+.glass-nav.on-dark .nav-brand-name { color: #ffffff; }
+.glass-nav:not(.on-dark) .nav-brand-name { color: #111f3b; }
+
+.glass-nav.on-dark .nav-brand-sub { color: rgba(255, 222, 171, 0.88); }
+.glass-nav:not(.on-dark) .nav-brand-sub { color: #7a5816; }
+
+.glass-nav.on-dark .nav-link { color: rgba(255, 255, 255, 0.86); }
+.glass-nav.on-dark .nav-link:hover { color: #ffdeab; }
+.glass-nav:not(.on-dark) .nav-link { color: #424844; }
+.glass-nav:not(.on-dark) .nav-link:hover { color: #07241a; }
+
+.glass-nav.on-dark .nav-lang { border-color: rgba(255, 255, 255, 0.28); color: rgba(255, 255, 255, 0.92); }
+.glass-nav.on-dark .nav-lang:hover { border-color: #ffdeab; color: #ffdeab; }
+.glass-nav:not(.on-dark) .nav-lang { border-color: #c1c8c3; color: #424844; }
+.glass-nav:not(.on-dark) .nav-lang:hover { border-color: #07241a; color: #07241a; }
+
+.glass-nav.on-dark .nav-cta { background-color: #ffdeab; color: #271900; }
+.glass-nav.on-dark .nav-cta:hover { background-color: #edbf73; }
+.glass-nav:not(.on-dark) .nav-cta { background-color: #07241a; color: #ffffff; }
+.glass-nav:not(.on-dark) .nav-cta:hover { background-color: #1e3a2f; }
+
+.glass-nav.on-dark .nav-menu-icon { color: #ffffff; }
+.glass-nav:not(.on-dark) .nav-menu-icon { color: #07241a; }
+
+/* Frame Preload Progress Bar */
+.preload-toast {
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.preload-toast.is-done {
+  opacity: 0;
+  transform: translateY(-8px);
+  pointer-events: none;
+}
+
+/* Subtle Scroll Cue Pulse */
+@keyframes scrollLineDrop {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+
+.scroll-cue-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 0%, #ffdeab 50%, transparent 100%);
+  animation: scrollLineDrop 2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+/* ==========================================================================
+   Crisp Editorial Product Photography Framing
+   ========================================================================== */
+
+.editorial-photo-frame {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--linen);
+}
+
+.editorial-photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.editorial-card:hover .editorial-photo-frame img {
+  transform: scale(1.035);
+}
+
+/* ==========================================================================
+   Realistic Tactile 3D Packet Mockup Studio
+   ========================================================================== */
+
+.mockup-stage {
+  perspective: 1100px;
+}
+
+.packet-3d {
+  position: relative;
+  transform-style: preserve-3d;
+  transition:
+    width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.4s ease,
+    color 0.4s ease,
+    border-color 0.4s ease,
+    transform 0.25s ease-out,
+    box-shadow 0.4s ease;
+  box-shadow:
+    0 28px 60px -16px rgba(0, 0, 0, 0.65),
+    0 8px 20px -6px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+/* Crimped top & bottom seal texture */
+.packet-crimp-top,
+.packet-crimp-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 13px;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.08) 0px,
+    rgba(0, 0, 0, 0.08) 2px,
+    rgba(255, 255, 255, 0.14) 2px,
+    rgba(255, 255, 255, 0.14) 4px
+  );
+}
+
+.packet-crimp-top {
+  top: 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.packet-crimp-bottom {
+  bottom: 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+/* Subtle diagonal foil highlight sheen */
+.packet-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    125deg,
+    rgba(255, 255, 255, 0.24) 0%,
+    rgba(255, 255, 255, 0.05) 32%,
+    rgba(0, 0, 0, 0.05) 60%,
+    rgba(255, 255, 255, 0.14) 100%
+  );
+}
+
+/* Finish Material Presets */
+.packet-finish-matte {
+  background: linear-gradient(145deg, #ffffff 0%, #f5f1e8 60%, #ebe5d9 100%);
+  color: #1c1c18;
+  border: 1px solid rgba(28, 28, 24, 0.14);
+}
+
+.packet-finish-olive {
+  background: linear-gradient(135deg, #9b842b 0%, #b79f3e 32%, #7d6819 72%, #a68d2e 100%);
+  color: #fffaf0;
+  border: 1px solid rgba(255, 222, 171, 0.45);
+}
+
+.packet-finish-olive .packet-inner-label {
+  background: rgba(252, 249, 243, 0.94);
+  color: #1c1c18;
+  border: 1px solid rgba(28, 28, 24, 0.22);
+  border-radius: 6px;
+  padding: 0.75rem 0.65rem;
+}
+
+.packet-finish-black {
+  background: linear-gradient(145deg, #1b1e1c 0%, #0e1110 52%, #191c1a 100%);
+  color: #f3ce7b;
+  border: 1px solid rgba(243, 206, 123, 0.35);
+}
+
+/* ==========================================================================
+   Scroll-Reveal Polish for Editorial Sections Below the Film
+   ========================================================================== */
+
+.reveal-up {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-up.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Right-side Floating Chapter Progress Rail */
+.rail-item .rail-dot {
+  transition: transform 0.28s ease, background-color 0.28s ease, border-color 0.28s ease;
+}
+
+.rail-item.is-active .rail-dot {
+  transform: scale(1.45);
+  background-color: var(--gold-soft);
+  border-color: var(--gold-soft);
+}
+
+.rail-item.is-active .rail-label {
+  opacity: 1 !important;
+  color: var(--gold-soft);
+}
+
+.rail-on-light .rail-label {
+  color: var(--ink-muted);
+}
+
+.rail-on-light .rail-item.is-active .rail-label {
+  color: var(--botanical-dark);
+}
+
+.rail-on-light .rail-item.is-active .rail-dot {
+  background-color: var(--demerara-gold);
+  border-color: var(--demerara-gold);
+}
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal-up {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

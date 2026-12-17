@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Factory Jadid For Packaging (FJ) — Luxury Hospitality Sugar Packaging</title>
+  <meta name="description" content="Bespoke white & brown sugar packaging crafted in Saudi Arabia for five-star hotels, luxury resorts, and Michelin-starred dining." />
+
+  <!-- Preload tack-sharp hero backdrop for instant crystal-clear first paint -->
+  <link rel="preload" as="image" href="assets/images/hero-cane-hd.webp" type="image/webp" fetchpriority="high" />
+
+  <!-- Fonts: Playfair Display, Plus Jakarta Sans, Inter & Tajawal (Arabic) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS with Botanical Atelier Design Tokens -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            surface: '#fcf9f3',
+            'surface-low': '#f6f3ed',
+            'surface-container': '#f0eee8',
+            'surface-high': '#ebe8e2',
+            'on-surface': '#1c1c18',
+            'on-surface-variant': '#424844',
+            'outline': '#727974',
+            'outline-variant': '#c1c8c3',
+            primary: '#07241a',
+            'primary-container': '#1e3a2f',
+            'on-primary': '#ffffff',
+            'on-primary-fixed': '#032017',
+            'on-primary-container': '#86a496',
+            'inverse-on-surface': '#f3f0ea',
+            secondary: '#7a5816',
+            'secondary-fixed': '#ffdeab',
+            'secondary-fixed-dim': '#edbf73',
+            'on-secondary-fixed': '#271900',
+            tertiary: '#111f3b',
+            'on-tertiary': '#ffffff',
+            'demerara': '#c49a52',
+            'warm-sand': '#d6c7b2',
+            'teal-band': '#2b7f8c',
+            'burnt-orange': '#e85d04',
+          },
+          fontFamily: {
+            display: ['Playfair Display', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', '-apple-system', 'sans-serif'],
+            label: ['Inter', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="bg-surface text-on-surface font-sans antialiased selection:bg-secondary-fixed selection:text-on-secondary-fixed">
+
+  <!-- ======================================================================
+       Persistent Floating Glass Top Navigation Bar
+       ====================================================================== -->
+  <header id="top-nav" class="glass-nav on-dark fixed top-4 left-1/2 -translate-x-1/2 w-[calc(100%-1.5rem)] max-w-7xl rounded-full flex justify-between items-center px-4 sm:px-6 py-2.5 z-50">
+    <a href="#journey-stage" data-jump="beat-harvest" class="flex items-center gap-3 group">
+      <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center p-1.5 border border-warm-sand/70 shadow-sm shrink-0">
+        <img src="assets/images/fj-logo.png" alt="Factory Jadid (FJ) Logo" class="w-full h-full object-contain" />
+      </div>
+      <div class="hidden sm:flex flex-col leading-tight">
+        <span class="nav-brand-name font-display font-semibold text-base tracking-tight transition-colors" data-i18n="brand_title">
+          Factory Jadid For Packaging
+        </span>
+        <span class="nav-brand-sub font-label text-[10px] tracking-[0.14em] uppercase transition-colors">
+          BOTANICAL ATELIER • KSA
+        </span>
+      </div>
+    </a>
+
+    <nav class="hidden md:flex items-center gap-7">
+      <a href="#journey-stage" data-jump="beat-harvest" class="nav-link font-label text-[12px] tracking-[0.09em] uppercase transition-colors" data-i18n="nav_journey">The Journey</a>
+      <a href="#formats" data-jump="formats" class="nav-link font-label text-[12px] tracking-[0.09em] uppercase transition-colors" data-i18n="nav_formats">Formats</a>
+      <a href="#customizer" data-jump="customizer" class="nav-link font-label text-[12px] tracking-[0.09em] uppercase transition-colors" data-i18n="nav_branding">Custom Branding</a>
+      <a href="#samples" data-jump="samples" class="nav-link font-label text-[12px] tracking-[0.09em] uppercase transition-colors" data-i18n="nav_samples">Sample Box</a>
+    </nav>
+
+    <div class="flex items-center gap-2.5 sm:gap-3">
+      <button type="button" class="lang-toggle-btn nav-lang font-label text-[11px] tracking-[0.1em] uppercase px-3 py-1.5 rounded-full border transition-colors">
+        EN / AR
+      </button>
+      <a href="#samples" data-jump="samples" class="nav-cta hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full font-label text-[11px] font-semibold tracking-[0.09em] uppercase transition-all active:scale-95" data-i18n="nav_cta">
+        Request Sample Box
+      </a>
+      <button id="mobile-menu-btn" type="button" aria-label="Open menu" class="nav-menu-icon md:hidden p-1.5 rounded-full">
+        <span class="material-symbols-outlined text-2xl">menu</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Slide-Out Navigation Drawer -->
+  <div id="mobile-drawer" class="fixed inset-0 z-50 hidden">
+    <div id="drawer-backdrop" class="absolute inset-0 bg-primary/60 backdrop-blur-sm"></div>
+    <nav class="relative ml-auto w-72 h-full bg-surface text-on-surface p-6 flex flex-col justify-between shadow-2xl border-l border-warm-sand">
+      <div>
+        <div class="flex items-center justify-between pb-5 border-b border-warm-sand/60">
+          <div class="flex items-center gap-2.5">
+            <img src="assets/images/fj-logo.png" alt="FJ" class="w-8 h-8 object-contain" />
+            <span class="font-display font-bold text-lg text-tertiary">FJ Packaging</span>
+          </div>
+          <button id="drawer-close" type="button" aria-label="Close menu" class="p-1 text-on-surface-variant hover:text-primary">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+        <ul class="mt-6 space-y-3">
+          <li><a href="#journey-stage" data-jump="beat-harvest" class="block py-2 font-display text-xl text-primary">01. The Harvest</a></li>
+          <li><a href="#journey-stage" data-jump="beat-purity" class="block py-2 font-display text-xl text-on-surface-variant hover:text-primary">02. Yield &amp; Purity</a></li>
+          <li><a href="#journey-stage" data-jump="beat-packing" class="block py-2 font-display text-xl text-on-surface-variant hover:text-primary">03. Cleanroom Packing</a></li>
+          <li><a href="#journey-stage" data-jump="beat-bespoke" class="block py-2 font-display text-xl text-on-surface-variant hover:text-primary">04. Five-Star Tables</a></li>
+          <li><a href="#formats" data-jump="formats" class="block py-2 font-display text-xl text-on-surface-variant hover:text-primary">05. Formats</a></li>
+          <li><a href="#customizer" data-jump="customizer" class="block py-2 font-display text-xl text-on-surface-variant hover:text-primary">06. Branding Studio</a></li>
+          <li><a href="#samples" data-jump="samples" class="block py-2 font-display text-xl text-on-surface-variant hover:text-primary">07. Sample Box</a></li>
+        </ul>
+      </div>
+      <div class="pt-5 border-t border-warm-sand/60">
+        <p class="font-label text-[10px] tracking-[0.14em] uppercase text-on-surface-variant">Saudi Made • ISO 22000 • Private Label</p>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Right-Side Vertical Chapter Progress Rail (Desktop XL) -->
+  <aside id="chapter-rail" aria-label="Chapter Navigation" class="fixed right-6 top-1/2 -translate-y-1/2 hidden xl:flex flex-col gap-4 z-40">
+    <a href="#journey-stage" data-jump="beat-harvest" data-target="beat-harvest" class="rail-item is-active group flex items-center justify-end gap-3 text-right">
+      <span class="rail-label font-label text-[10px] tracking-[0.12em] uppercase text-white/75 opacity-60 group-hover:opacity-100 transition-opacity">01 Harvest</span>
+      <span class="rail-dot w-2 h-2 rounded-full bg-white/40 border border-white/60"></span>
+    </a>
+    <a href="#journey-stage" data-jump="beat-purity" data-target="beat-purity" class="rail-item group flex items-center justify-end gap-3 text-right">
+      <span class="rail-label font-label text-[10px] tracking-[0.12em] uppercase text-white/75 opacity-55 group-hover:opacity-100 transition-opacity">02 Purity</span>
+      <span class="rail-dot w-2 h-2 rounded-full bg-white/40 border border-white/60"></span>
+    </a>
+    <a href="#journey-stage" data-jump="beat-packing" data-target="beat-packing" class="rail-item group flex items-center justify-end gap-3 text-right">
+      <span class="rail-label font-label text-[10px] tracking-[0.12em] uppercase text-white/75 opacity-55 group-hover:opacity-100 transition-opacity">03 Packing</span>
+      <span class="rail-dot w-2 h-2 rounded-full bg-white/40 border border-white/60"></span>
+    </a>
+    <a href="#journey-stage" data-jump="beat-bespoke" data-target="beat-bespoke" class="rail-item group flex items-center justify-end gap-3 text-right">
+      <span class="rail-label font-label text-[10px] tracking-[0.12em] uppercase text-white/75 opacity-55 group-hover:opacity-100 transition-opacity">04 Bespoke</span>
+      <span class="rail-dot w-2 h-2 rounded-full bg-white/40 border border-white/60"></span>
+    </a>
+    <a href="#formats" data-jump="formats" data-target="formats" class="rail-item group flex items-center justify-end gap-3 text-right">
+      <span class="rail-label font-label text-[10px] tracking-[0.12em] uppercase text-white/75 opacity-55 group-hover:opacity-100 transition-opacity">05 Formats</span>
+      <span class="rail-dot w-2 h-2 rounded-full bg-white/40 border border-white/60"></span>
+    </a>
+    <a href="#customizer" data-jump="customizer" data-target="customizer" class="rail-item group flex items-center justify-end gap-3 text-right">
+      <span class="rail-label font-label text-[10px] tracking-[0.12em] uppercase text-white/75 opacity-55 group-hover:opacity-100 transition-opacity">06 Studio</span>
+      <span class="rail-dot w-2 h-2 rounded-full bg-white/40 border border-white/60"></span>
+    </a>
+    <a href="#samples" data-jump="samples" data-target="samples" class="rail-item group flex items-center justify-end gap-3 text-right">
+      <span class="rail-label font-label text-[10px] tracking-[0.12em] uppercase text-white/75 opacity-55 group-hover:opacity-100 transition-opacity">07 Samples</span>
+      <span class="rail-dot w-2 h-2 rounded-full bg-white/40 border border-white/60"></span>
+    </a>
+  </aside>
+
+  <!-- ======================================================================
+       PART 1: CONTINUOUS FRAME-BY-FRAME SCROLL CINEMA (288 Crisp 1080p Frames)
+       ====================================================================== -->
+  <section id="journey-stage" class="journey-stage" aria-label="Harvest to Five-Star Table Scroll Film">
+    <div class="journey-sticky">
+      <!-- HiDPI Hardware-Accelerated Canvas (144 Lightweight Crisp WebP Frames) -->
+      <canvas id="scroll-canvas" aria-label="Interactive scroll animation showing sugarcane harvest, refined sugar crystals, automated hygienic stick packing, and luxury hotel table presentation"></canvas>
+
+      <!-- Tack-Sharp 1920px Opening Hero Backdrop (cross-dissolves seamlessly into frames on scroll) -->
+      <img id="hero-sharp-backdrop" src="assets/images/hero-cane-hd.webp" alt="Golden-hour sunlit sugarcane field" fetchpriority="high" decoding="async" />
+
+      <!-- Subtle Editorial Vignette & Adaptive Left Readability Scrim -->
+      <div class="cinema-vignette"></div>
+      <div id="cinema-scrim-left" class="cinema-scrim-left"></div>
+
+      <!-- Subtle HD Frame Preload Pill (auto-dismisses once all 288 frames are cached) -->
+      <div id="preload-toast" class="preload-toast fixed top-20 right-4 sm:right-8 z-30 glass-pill-dark rounded-full px-3.5 py-1.5 flex items-center gap-2.5">
+        <span class="w-1.5 h-1.5 rounded-full bg-secondary-fixed animate-pulse"></span>
+        <span id="preload-text" class="font-label text-[10px] tracking-[0.1em] uppercase text-secondary-fixed/90">Loading HD Cinema Frames 0%</span>
+        <div class="w-16 h-1 rounded-full bg-white/15 overflow-hidden">
+          <div id="preload-bar" class="h-full bg-secondary-fixed w-0 transition-all duration-150"></div>
+        </div>
+      </div>
+
+      <!-- BEAT 1 (0% – 23%): Hero — Sunlit Sugarcane Field -->
+      <div id="beat-1" class="beat-layer is-interactive justify-between pt-28 pb-16 sm:pb-20 px-5 md:px-10 lg:px-16" style="opacity: 1; transform: translate3d(0, 0, 0);">
+        <div class="max-w-7xl mx-auto w-full my-auto">
+          <div class="max-w-2xl space-y-5">
+            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full glass-pill-dark">
+              <span class="w-2 h-2 rounded-full bg-secondary-fixed"></span>
+              <span class="font-label text-[11px] font-semibold tracking-[0.11em] uppercase text-secondary-fixed" data-i18n="hero_badge">
+                مصنع جديد للتغليف • LUXURY HOSPITALITY PACKAGING
+              </span>
+            </div>
+
+            <h1 class="font-display text-4xl sm:text-5xl lg:text-[64px] leading-[1.1] tracking-[-0.02em] font-normal text-white drop-shadow-sm" data-i18n="hero_title">
+              From Sunlit Cane to Five-Star Tables.
+            </h1>
+
+            <p class="font-sans text-base sm:text-lg leading-relaxed text-inverse-on-surface/90 max-w-xl" data-i18n="hero_subtitle">
+              Bespoke white &amp; brown sugar packaging crafted for luxury hotels, resorts, and Michelin-starred dining.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3.5 pt-2">
+              <a href="#journey-stage" data-jump="beat-purity" class="bg-secondary-fixed text-on-secondary-fixed hover:bg-secondary-fixed-dim px-6 py-3.5 rounded font-label text-[12px] font-semibold tracking-[0.1em] uppercase transition-all inline-flex items-center gap-2 active:scale-95">
+                <span data-i18n="hero_cta_primary">Explore the Journey</span>
+                <span class="material-symbols-outlined text-base">arrow_downward</span>
+              </a>
+              <a href="#customizer" data-jump="customizer" class="glass-pill-dark text-white hover:bg-white/15 px-6 py-3.5 rounded font-label text-[12px] font-medium tracking-[0.1em] uppercase transition-all" data-i18n="hero_cta_secondary">
+                Customize Your Brand
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Trust Bar + Animated Scroll Cue -->
+        <div class="max-w-7xl mx-auto w-full pt-5 border-t border-white/15 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+          <p class="font-label text-[10px] sm:text-[11px] tracking-[0.13em] uppercase text-secondary-fixed/95" data-i18n="hero_trust_left">
+            Saudi Made • ISO 22000 &amp; SFDA Certified • Private Label
+          </p>
+          <div class="flex items-center gap-3">
+            <span class="font-label text-[10px] tracking-[0.12em] uppercase text-white/75" data-i18n="hero_scroll_hint">Scroll to scrub the harvest-to-table film</span>
+            <span class="scroll-cue-bar relative block w-px h-7 bg-white/25 overflow-hidden"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- BEAT 2 (25% – 50%): Yield & Purity — Cascading Crystals into Brushed Steel Hopper -->
+      <div id="beat-2" class="beat-layer justify-center px-5 md:px-10 lg:px-16">
+        <div class="max-w-7xl mx-auto w-full">
+          <div class="glass-card-dark rounded-xl p-6 sm:p-8 max-w-md lg:max-w-lg space-y-5">
+            <span class="inline-block font-label text-[11px] font-semibold tracking-[0.12em] uppercase text-secondary-fixed" data-i18n="beat2_kicker">
+              CHAPTER 02 • THE YIELD &amp; PURITY
+            </span>
+            <h2 class="font-display text-3xl sm:text-4xl leading-tight text-white" data-i18n="beat2_title">
+              Uncompromised Crystal Precision.
+            </h2>
+            <p class="font-sans text-sm sm:text-base leading-relaxed text-inverse-on-surface/85" data-i18n="beat2_desc">
+              Pure white cane and warm golden demerara crystals flow into brushed stainless-steel cleanroom hoppers—untouched, moisture-locked, and calibrated to the milligram.
+            </p>
+            <div class="grid grid-cols-2 gap-3 pt-2 border-t border-white/15">
+              <div class="flex items-start gap-2.5">
+                <span class="material-symbols-outlined text-secondary-fixed text-xl mt-0.5">eco</span>
+                <div>
+                  <p class="font-label text-[11px] font-semibold tracking-[0.08em] uppercase text-white">100% Pure Cane</p>
+                  <p class="text-xs text-inverse-on-surface/70">Single-origin white &amp; raw brown</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-2.5">
+                <span class="material-symbols-outlined text-secondary-fixed text-xl mt-0.5">verified_user</span>
+                <div>
+                  <p class="font-label text-[11px] font-semibold tracking-[0.08em] uppercase text-white">ISO Cleanroom</p>
+                  <p class="text-xs text-inverse-on-surface/70">Zero-touch food safety</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-2.5">
+                <span class="material-symbols-outlined text-secondary-fixed text-xl mt-0.5">layers</span>
+                <div>
+                  <p class="font-label text-[11px] font-semibold tracking-[0.08em] uppercase text-white">Moisture-Lock</p>
+                  <p class="text-xs text-inverse-on-surface/70">Multi-barrier resort foil</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-2.5">
+                <span class="material-symbols-outlined text-secondary-fixed text-xl mt-0.5">scale</span>
+                <div>
+                  <p class="font-label text-[11px] font-semibold tracking-[0.08em] uppercase text-white">4g &amp; 5g Dosing</p>
+                  <p class="text-xs text-inverse-on-surface/70">Micro-calibrated portions</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BEAT 3 (52% – 68%): Automated Cleanroom Packing Line & Dispenser Cartons -->
+      <div id="beat-3" class="beat-layer justify-end pb-20 sm:pb-24 px-5 md:px-10 lg:px-16">
+        <div class="max-w-7xl mx-auto w-full">
+          <div class="glass-card-dark rounded-xl p-6 sm:p-7 max-w-lg space-y-4">
+            <span class="inline-block font-label text-[11px] font-semibold tracking-[0.12em] uppercase text-secondary-fixed" data-i18n="beat3_kicker">
+              CHAPTER 03 • AUTOMATED CLEANROOM PACKING
+            </span>
+            <h2 class="font-display text-3xl sm:text-4xl leading-tight text-white" data-i18n="beat3_title">
+              Zero-Touch Hygienic Craft.
+            </h2>
+            <p class="font-sans text-sm sm:text-base leading-relaxed text-inverse-on-surface/85" data-i18n="beat3_desc">
+              Dual automated packaging lines seal 5g white and 4g brown sticks directly into our signature color-coded hospitality dispenser cartons.
+            </p>
+            <div class="flex flex-wrap gap-2 pt-2">
+              <span class="font-label text-[10px] font-semibold tracking-[0.1em] uppercase px-3 py-1 rounded-full bg-teal-band/85 text-white">White Sugar • 5g / 500g</span>
+              <span class="font-label text-[10px] font-semibold tracking-[0.1em] uppercase px-3 py-1 rounded-full bg-tertiary text-white border border-white/20">Brown Sugar • 4g / 400g</span>
+              <span class="font-label text-[10px] font-semibold tracking-[0.1em] uppercase px-3 py-1 rounded-full bg-white/10 text-secondary-fixed border border-secondary-fixed/30">100 Sticks / Carton</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BEAT 4 (71% – 100%): Five-Star Marble Table — Braira & Dar Al Taqwa Reveal -->
+      <div id="beat-4" class="beat-layer justify-center px-5 md:px-10 lg:px-16">
+        <div class="max-w-7xl mx-auto w-full">
+          <div class="glass-card-dark rounded-xl p-6 sm:p-8 max-w-md lg:max-w-[460px] space-y-5">
+            <span class="inline-block font-label text-[11px] font-semibold tracking-[0.12em] uppercase text-secondary-fixed" data-i18n="beat4_kicker">
+              CHAPTER 04 • BESPOKE HOSPITALITY
+            </span>
+            <h2 class="font-display text-3xl sm:text-4xl leading-tight text-white" data-i18n="beat4_title">
+              Your Name on Every Table.
+            </h2>
+            <p class="font-sans text-sm sm:text-base leading-relaxed text-inverse-on-surface/85" data-i18n="beat4_desc">
+              Trusted by flagship five-star properties across the Kingdom—from embossed metallic olive-gold sachets to matte black-and-gold foil sticks.
+            </p>
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a href="#customizer" data-jump="customizer" class="bg-secondary-fixed text-on-secondary-fixed hover:bg-secondary-fixed-dim px-5 py-3 rounded font-label text-[11px] font-semibold tracking-[0.1em] uppercase transition-all inline-flex items-center gap-2 active:scale-95">
+                <span data-i18n="beat4_cta">Open Custom Branding Studio</span>
+                <span class="material-symbols-outlined text-base">arrow_forward</span>
+              </a>
+              <a href="#formats" data-jump="formats" class="font-label text-[11px] tracking-[0.1em] uppercase text-secondary-fixed/90 hover:text-white underline underline-offset-4 decoration-demerara transition-colors">
+                Explore Formats
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Cinematic Scrubber Bar & Live Frame Telemetry -->
+      <div class="absolute bottom-0 left-0 right-0 z-20 px-5 md:px-10 lg:px-16 pb-4 pt-3 pointer-events-none">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-4 mb-2">
+          <span id="cinema-chapter-tag" class="font-label text-[10px] font-semibold tracking-[0.14em] uppercase text-secondary-fixed/90">
+            01 • THE HARVEST
+          </span>
+          <span id="cinema-frame-readout" class="font-label text-[10px] tracking-[0.14em] uppercase text-white/65 tabular-nums">
+            001 / 144
+          </span>
+        </div>
+        <div class="max-w-7xl mx-auto h-[2px] w-full bg-white/15 rounded-full overflow-hidden">
+          <div id="cinema-progress-fill" class="h-full w-full bg-gradient-to-r from-demerara via-secondary-fixed to-secondary-fixed origin-left" style="transform: scaleX(0);"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       PART 2: EDITORIAL PACKAGING FORMATS SHOWCASE (Warm Raw Alabaster)
+       ====================================================================== -->
+  <section id="formats" class="py-20 sm:py-28 px-5 md:px-10 lg:px-16 bg-surface text-on-surface">
+    <div class="max-w-7xl mx-auto">
+      <div class="reveal-up flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-warm-sand">
+        <div class="max-w-2xl">
+          <span class="font-label text-[11px] font-semibold tracking-[0.12em] uppercase text-secondary" data-i18n="formats_kicker">
+            PACKAGING FORMATS
+          </span>
+          <h2 class="font-display text-3xl sm:text-5xl leading-[1.12] tracking-[-0.015em] text-primary mt-2.5" data-i18n="formats_title">
+            Tactile Formats for Every Table
+          </h2>
+        </div>
+        <p class="font-sans text-base text-on-surface-variant max-w-md leading-relaxed" data-i18n="formats_subtitle">
+          Engineered with 1px precision, artisanal paper stocks, metallic foil barriers, and signature hospitality color bands.
+        </p>
+      </div>
+
+      <!-- Asymmetric Editorial 12-Column Bento Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-12">
+
+        <!-- Card 1: Tubular Sugar Sticks -->
+        <article class="reveal-up editorial-card lg:col-span-5 bg-surface-low rounded-xl border border-warm-sand/80 p-5 sm:p-6 flex flex-col justify-between gap-6">
+          <div class="editorial-photo-frame rounded-lg border border-warm-sand/60 aspect-[16/10]">
+            <img src="assets/images/product-sticks.webp" alt="Factory Jadid Tubular White 5g and Brown 4g Sugar Sticks with Arabesque trim" loading="lazy" decoding="async" />
+          </div>
+          <div class="space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-display text-2xl text-primary">Tubular Sugar Sticks</h3>
+              <span class="font-label text-[10px] font-semibold tracking-[0.12em] uppercase px-2.5 py-1 rounded border border-primary/50 text-primary">Arabesque Trim</span>
+            </div>
+            <p class="font-sans text-sm text-on-surface-variant leading-relaxed">
+              Saudi Made White Sugar 5g &amp; Brown Sugar 4g tubular sticks adorned with delicate geometric Arabesque hospitality borders—tailored for espresso saucers and in-room trays.
+            </p>
+            <div class="flex flex-wrap gap-2 pt-3 border-t border-warm-sand/70">
+              <span class="font-label text-[10px] font-semibold tracking-[0.1em] uppercase px-2.5 py-1 rounded bg-surface-high text-on-surface">MOQ: 50,000 pcs</span>
+              <span class="font-label text-[10px] font-semibold tracking-[0.1em] uppercase px-2.5 py-1 rounded bg-surface-high text-on-surface">4g Brown / 5g White</span>
+              <span class="font-label text-[10px] font-semibold tracking-[0.1em] uppercase px-2.5 py-1 rounded bg-surface-high text-on-surface">Matte Kraft / Coated</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2: Square Pillow Sachets -->
+        <article class="reveal-up editorial-card lg:col-span-7 bg-surface-low rounded-xl border border-warm-sand/80 p-5 sm:p-6 flex flex-col justify-between gap-6">
+          <div class="editorial-photo-frame rounded-lg border border-warm-sand/60 aspect-[16/10] lg:aspect-[16/9]">
+            <img src="assets/images/product-sachets.webp" alt="Square Pillow Sugar Sachets in glossy white and metallic olive-gold foil for Braira Hotels" loading="lazy" decoding="async" />
+          </div>
+          <div class="space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-display text-2xl text-primary">Square Pillow Sachets</h3>
+              <span class="font-label text-[10px] font-semibold tracking-[0.12em] uppercase px-2.5 py-1 rounded border border-secondary text-secondary">Signature Foil</span>
+            </div>
+            <p class="font-sans text-sm text-on-surface-variant leading-relaxed">
+              Generous bilingual print canvas in glossy alabaster white and metallic olive-gold foil—crafted for five-star room service trays, executive lounges, and signature hotel crests.
+            </p>
+            <div class="flex flex-wrap gap-2 pt-3 border-t border-warm-sand/70">
+              <span class="font-label text-[10px] font-semibold tracking-[0.1em] uppercase px-2.5 py-1 rounded bg-surface-high text-on-surface">MOQ: 40,000 pcs</span>
+              <span class="font-label text-[10px] font-semibold tracking-[0.1em] uppercase px-2.5 py-1 rounded bg-surface-high text-on-surface">5g Precision Fill</span>
+              <span class="font-label text-[10px] font-semibold tracking-[0.1em] uppercase px-2.5 py-1 rounded bg-surface-high text-on-surface">Moisture-Lock Foil</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3: Tabletop Dispenser Cartons (Full-Width Architectural Feature) -->
+        <article class="reveal-up editorial-card lg:col-span-12 bg-surface-low rounded-xl border border-warm-sand/80 p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+          <div class="lg:col-span-6 editorial-photo-frame rounded-lg border border-warm-sand/60 aspect-[3/2]">
+            <img src="assets/images/product-cartons.webp" alt="Factory Jadid Tabletop 100-stick Dispenser Cartons in Packaging Teal (500g White) and Deep Navy (400g Brown)" loading="lazy" decoding="async" />
+          </div>
+          <div class="lg:col-span-6 space-y-5 lg:px-3">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="font-label text-[10px] font-semibold tracking-[0.11em] uppercase px-3 py-1 rounded bg-teal-band text-white">White Sugar • 500g</span>
+              <span class="font-label text-[10px] font-semibold tracking-[0.11em] uppercase px-3 py-1 rounded bg-tertiary text-white">Brown Sugar • 400g</span>
+            </div>
+            <h3 class="font-display text-3xl sm:text-4xl text-primary leading-tight">Tabletop Dispenser Cartons</h3>
+            <p class="font-sans text-base text-on-surface-variant leading-relaxed">
+              Architectural matte-white 100-stick countertop cartons with front quick-access dispensing windows, engineered for luxury breakfast buffets, hotel lobby cafés, and specialty coffee bars.
+            </p>
+            <div class="grid grid-cols-3 gap-4 py-4 border-y border-warm-sand/70">
+              <div>
+                <p class="font-label text-[10px] tracking-[0.1em] uppercase text-outline">Capacity</p>
+                <p class="font-display text-xl text-primary mt-0.5">100 Sticks</p>
+              </div>
+              <div>
+                <p class="font-label text-[10px] tracking-[0.1em] uppercase text-outline">Minimum Order</p>
+                <p class="font-display text-xl text-primary mt-0.5">500 Boxes</p>
+              </div>
+              <div>
+                <p class="font-label text-[10px] tracking-[0.1em] uppercase text-outline">Finish</p>
+                <p class="font-display text-xl text-primary mt-0.5">Matte Board</p>
+              </div>
+            </div>
+            <a href="#samples" data-jump="samples" class="inline-flex items-center gap-2 font-label text-[12px] font-semibold tracking-[0.1em] uppercase text-primary hover:text-secondary transition-colors border-b border-demerara pb-1">
+              <span>Request Carton Specification Sheet</span>
+              <span class="material-symbols-outlined text-base">arrow_forward</span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       PART 3: INTERACTIVE BESPOKE BRANDING STUDIO (Deep Botanical Charcoal)
+       ====================================================================== -->
+  <section id="customizer" class="py-20 sm:py-28 px-5 md:px-10 lg:px-16 bg-on-primary-fixed text-white relative overflow-hidden">
+    <div class="max-w-7xl mx-auto">
+      <div class="reveal-up max-w-2xl mb-12">
+        <span class="font-label text-[11px] font-semibold tracking-[0.12em] uppercase text-secondary-fixed" data-i18n="studio_kicker">
+          BESPOKE BRANDING STUDIO
+        </span>
+        <h2 class="font-display text-3xl sm:text-5xl leading-[1.12] tracking-[-0.015em] text-white mt-2.5" data-i18n="studio_title">
+          Preview Your Property’s Crest in Real Time.
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+        <!-- Left 7 Columns: Live Tactile 3D Packet Customizer -->
+        <div class="reveal-up lg:col-span-7 bg-primary-container/60 backdrop-blur-md rounded-xl border border-white/15 p-6 sm:p-8">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+            <!-- Studio Controls -->
+            <div class="space-y-5">
+              <div>
+                <label for="brand-name-input" class="block font-label text-[11px] font-semibold tracking-[0.1em] uppercase text-secondary-fixed mb-2">
+                  Hotel or Restaurant Name
+                </label>
+                <input id="brand-name-input" type="text" maxlength="32" value="The Ritz-Carlton Riyadh" class="w-full bg-on-primary-fixed/80 border border-white/20 rounded-md px-4 py-2.5 text-sm text-white placeholder:text-white/40 focus:border-secondary-fixed focus:ring-0" />
+              </div>
+
+              <div>
+                <span class="block font-label text-[11px] font-semibold tracking-[0.1em] uppercase text-secondary-fixed mb-2">Format</span>
+                <div class="grid grid-cols-2 gap-2">
+                  <button type="button" data-format="stick" class="custom-format-btn px-3 py-2.5 rounded border border-[#ffdeab] bg-[#ffdeab] text-[#271900] font-semibold font-label text-[11px] tracking-[0.08em] uppercase transition-all">
+                    Tubular Stick
+                  </button>
+                  <button type="button" data-format="sachet" class="custom-format-btn px-3 py-2.5 rounded border border-white/20 bg-white/5 text-[#f3f0ea] font-label text-[11px] tracking-[0.08em] uppercase hover:border-secondary-fixed/70 transition-all">
+                    Square Sachet
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <span class="block font-label text-[11px] font-semibold tracking-[0.1em] uppercase text-secondary-fixed mb-2">Sugar Type</span>
+                <div class="grid grid-cols-2 gap-2">
+                  <button type="button" data-sugar="White Cane • 5g" class="custom-sugar-btn px-3 py-2.5 rounded border border-[#ffdeab] bg-[#ffdeab] text-[#271900] font-semibold font-label text-[11px] tracking-[0.08em] uppercase transition-all">
+                    White 5g
+                  </button>
+                  <button type="button" data-sugar="Raw Brown • 4g" class="custom-sugar-btn px-3 py-2.5 rounded border border-white/20 bg-white/5 text-[#f3f0ea] font-label text-[11px] tracking-[0.08em] uppercase hover:border-secondary-fixed/70 transition-all">
+                    Raw Brown 4g
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <span class="block font-label text-[11px] font-semibold tracking-[0.1em] uppercase text-secondary-fixed mb-2">Paper &amp; Foil Finish</span>
+                <div class="grid grid-cols-1 gap-2">
+                  <button type="button" data-finish="matte" class="custom-finish-btn px-3.5 py-2.5 rounded border border-[#ffdeab] bg-[#ffdeab] text-[#271900] font-semibold font-label text-[11px] tracking-[0.08em] uppercase text-left transition-all">
+                    Matte Alabaster White
+                  </button>
+                  <button type="button" data-finish="olive" class="custom-finish-btn px-3.5 py-2.5 rounded border border-white/20 bg-white/5 text-[#f3f0ea] font-label text-[11px] tracking-[0.08em] uppercase text-left hover:border-secondary-fixed/70 transition-all">
+                    Metallic Olive-Gold Foil
+                  </button>
+                  <button type="button" data-finish="black" class="custom-finish-btn px-3.5 py-2.5 rounded border border-white/20 bg-white/5 text-[#f3f0ea] font-label text-[11px] tracking-[0.08em] uppercase text-left hover:border-secondary-fixed/70 transition-all">
+                    Luxury Black &amp; Gold Foil
+                  </button>
+                </div>
+              </div>
+
+              <div class="pt-1 flex items-center gap-2">
+                <label for="logo-upload" class="flex-1 cursor-pointer inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded border border-secondary-fixed/50 text-secondary-fixed hover:bg-secondary-fixed/10 font-label text-[11px] font-semibold tracking-[0.09em] uppercase transition-all">
+                  <span class="material-symbols-outlined text-base">upload_file</span>
+                  <span>Upload Property Crest</span>
+                </label>
+                <input id="logo-upload" type="file" accept="image/*" class="hidden" />
+                <button id="logo-remove" type="button" class="hidden px-3 py-2.5 rounded border border-white/20 text-white/70 hover:text-white font-label text-[10px] uppercase">Clear</button>
+              </div>
+            </div>
+
+            <!-- Live 3D Interactive Packet Stage -->
+            <div id="mockup-stage" class="mockup-stage flex flex-col items-center justify-center p-6 rounded-xl bg-on-primary-fixed/85 border border-white/10 min-h-[370px] relative overflow-hidden">
+              <div class="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_50%_35%,rgba(255,222,171,0.12),transparent_65%)]"></div>
+
+              <div id="mockup-packet" class="packet-3d packet-finish-matte rounded-md flex flex-col justify-between items-center px-4 py-6 text-center overflow-hidden" style="width: 144px; height: 276px;">
+                <div class="packet-crimp-top"></div>
+                <div class="packet-sheen"></div>
+
+                <span class="relative z-10 font-label text-[9px] font-semibold tracking-[0.16em] uppercase opacity-70">FJ • BESPOKE</span>
+
+                <div class="packet-inner-label relative z-10 flex flex-col items-center justify-center gap-2 w-full">
+                  <div id="mockup-logo-wrap" class="hidden w-10 h-10 rounded-full overflow-hidden flex items-center justify-center">
+                    <img id="mockup-logo-img" src="" alt="Uploaded Crest" class="w-full h-full object-contain" />
+                  </div>
+                  <div class="w-7 h-px bg-demerara"></div>
+                  <p id="mockup-brand-text" class="font-display text-base font-semibold leading-snug break-words w-full">
+                    The Ritz-Carlton Riyadh
+                  </p>
+                  <div class="w-7 h-px bg-demerara"></div>
+                </div>
+
+                <span id="mockup-sugar-text" class="relative z-10 font-label text-[9px] font-semibold tracking-[0.12em] uppercase opacity-80">
+                  White Cane • 5g
+                </span>
+
+                <div class="packet-crimp-bottom"></div>
+              </div>
+
+              <div class="mt-6 text-center">
+                <span id="mockup-format-tag" class="block font-label text-[10px] tracking-[0.14em] uppercase text-secondary-fixed/85">TUBULAR SUGAR STICK</span>
+                <span class="block font-sans text-[11px] text-white/45 mt-0.5">Move cursor to tilt • Live 3D preview</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 5 Columns: Real Private-Label Showcase Photo & CTA -->
+        <div class="reveal-up lg:col-span-5 space-y-6">
+          <div class="editorial-card rounded-xl overflow-hidden border border-white/15 bg-primary-container/40">
+            <div class="editorial-photo-frame aspect-[16/10]">
+              <img src="assets/images/product-bespoke.webp" alt="Bespoke Private-Label Sugar Packaging for Dar Al Taqwa Hotel Madinah and Braira Hotels & Resorts" loading="lazy" decoding="async" />
+            </div>
+            <div class="p-6 space-y-4">
+              <div class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-secondary-fixed"></span>
+                <span class="font-label text-[10px] font-semibold tracking-[0.13em] uppercase text-secondary-fixed">Featured Private-Label Commissions</span>
+              </div>
+              <h3 class="font-display text-2xl text-white">Bespoke Hotel Editions</h3>
+              <p class="font-sans text-sm text-inverse-on-surface/80 leading-relaxed">
+                From embossed metallic gold foil for <strong>Dar Al Taqwa Hotel Madinah</strong> to metallic olive-gold &amp; alabaster sachets for <strong>Braira Hotels &amp; Resorts</strong>, our atelier tailors every print run to your brand guidelines.
+              </p>
+              <a href="#samples" data-jump="samples" class="inline-flex items-center gap-2 bg-secondary-fixed text-on-secondary-fixed hover:bg-secondary-fixed-dim px-5 py-3 rounded font-label text-[11px] font-semibold tracking-[0.1em] uppercase transition-all active:scale-95">
+                <span class="material-symbols-outlined text-base">inventory_2</span>
+                <span>Request Free 3D Proof &amp; Samples</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       PART 4: COMPLIMENTARY B2B SAMPLE KIT & INQUIRY (Organic Linen)
+       ====================================================================== -->
+  <section id="samples" class="py-20 sm:py-28 px-5 md:px-10 lg:px-16 bg-surface-low text-on-surface border-t border-warm-sand/60">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <!-- Left 5 Columns: Invitation & Contents -->
+      <div class="reveal-up lg:col-span-5 space-y-6">
+        <span class="font-label text-[11px] font-semibold tracking-[0.12em] uppercase text-secondary" data-i18n="samples_kicker">
+          COMPLIMENTARY SAMPLE KIT
+        </span>
+        <h2 class="font-display text-3xl sm:text-5xl leading-[1.12] tracking-[-0.015em] text-primary" data-i18n="samples_title">
+          Experience the Tactile Difference.
+        </h2>
+        <p class="font-sans text-base text-on-surface-variant leading-relaxed" data-i18n="samples_subtitle">
+          Order a complimentary Hospitality Sample Box containing our white sticks, brown sticks, metallic olive-gold sachets, and custom foil finishes—delivered directly to your procurement desk.
+        </p>
+
+        <div class="pt-5 border-t border-warm-sand space-y-3.5">
+          <div class="flex items-center gap-3 text-sm text-on-surface">
+            <span class="material-symbols-outlined text-primary-container text-xl">check_circle</span>
+            <span>White 5g &amp; Brown 4g Arabesque Tubular Sticks</span>
+          </div>
+          <div class="flex items-center gap-3 text-sm text-on-surface">
+            <span class="material-symbols-outlined text-primary-container text-xl">check_circle</span>
+            <span>Metallic Olive-Gold &amp; Matte Black Gold-Foil Samples</span>
+          </div>
+          <div class="flex items-center gap-3 text-sm text-on-surface">
+            <span class="material-symbols-outlined text-primary-container text-xl">check_circle</span>
+            <span>Complimentary Bilingual 3D Custom Branding Proof</span>
+          </div>
+          <div class="flex items-center gap-3 text-sm text-on-surface">
+            <span class="material-symbols-outlined text-primary-container text-xl">check_circle</span>
+            <span>Direct KSA &amp; GCC Express Concierge Dispatch</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right 7 Columns: Minimal Editorial B2B Inquiry Form -->
+      <div class="reveal-up lg:col-span-7 bg-surface rounded-xl border border-warm-sand p-6 sm:p-9 shadow-[0_12px_32px_-8px_rgba(23,29,26,0.06)]">
+        <form id="b2b-inquiry-form" class="space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label for="property-name" class="block font-label text-[11px] font-semibold tracking-[0.1em] uppercase text-on-surface-variant mb-1.5">Property / Restaurant Name</label>
+              <input id="property-name" type="text" required placeholder="e.g., Four Seasons Hotel Riyadh" class="w-full bg-surface-low border border-warm-sand rounded px-4 py-3 text-sm text-on-surface focus:border-demerara focus:ring-0" />
+            </div>
+            <div>
+              <label for="buyer-role" class="block font-label text-[11px] font-semibold tracking-[0.1em] uppercase text-on-surface-variant mb-1.5">Your Role</label>
+              <input id="buyer-role" type="text" required placeholder="e.g., Procurement Director / F&amp;B Manager" class="w-full bg-surface-low border border-warm-sand rounded px-4 py-3 text-sm text-on-surface focus:border-demerara focus:ring-0" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label for="monthly-volume" class="block font-label text-[11px] font-semibold tracking-[0.1em] uppercase text-on-surface-variant mb-1.5">Estimated Monthly Volume</label>
+              <select id="monthly-volume" class="w-full bg-surface-low border border-warm-sand rounded px-4 py-3 text-sm text-on-surface focus:border-demerara focus:ring-0">
+                <option>25,000 – 50,000 pcs</option>
+                <option>50,000 – 150,000 pcs</option>
+                <option>150,000 – 500,000 pcs</option>
+                <option>500,000+ pcs / Hotel Group</option>
+              </select>
+            </div>
+            <div>
+              <label for="packaging-format" class="block font-label text-[11px] font-semibold tracking-[0.1em] uppercase text-on-surface-variant mb-1.5">Packaging Format</label>
+              <select id="packaging-format" class="w-full bg-surface-low border border-warm-sand rounded px-4 py-3 text-sm text-on-surface focus:border-demerara focus:ring-0">
+                <option>Tubular Sugar Sticks (4g / 5g)</option>
+                <option>Square Pillow Sachets (White / Olive-Gold)</option>
+                <option>Tabletop Dispenser Cartons (100-Stick)</option>
+                <option>Full Private-Label Hospitality Suite</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="contact-info" class="block font-label text-[11px] font-semibold tracking-[0.1em] uppercase text-on-surface-variant mb-1.5">Work Email or WhatsApp</label>
+            <input id="contact-info" type="text" required placeholder="procurement@hotel.com / +966 5X XXX XXXX" class="w-full bg-surface-low border border-warm-sand rounded px-4 py-3 text-sm text-on-surface focus:border-demerara focus:ring-0" />
+          </div>
+
+          <button type="submit" class="w-full bg-primary-container hover:bg-primary text-white py-3.5 rounded font-label text-[12px] font-semibold tracking-[0.11em] uppercase transition-all active:scale-[0.99]">
+            Request Complimentary Sample Box
+          </button>
+
+          <div id="form-feedback" class="hidden rounded-lg bg-primary/5 border border-primary/20 p-4 text-center">
+            <p class="font-sans text-sm font-medium text-primary">
+              Thank you. Our B2B hospitality concierge will prepare your custom sample kit and reach out within 24 hours.
+            </p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       PART 5: REFINED DARK BOTANICAL FOOTER
+       ====================================================================== -->
+  <footer class="bg-primary text-white border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-5 md:px-10 lg:px-16 py-12 flex flex-col md:flex-row justify-between items-center gap-6">
+      <div class="flex flex-col items-center md:items-start gap-2.5">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center p-1.5">
+            <img src="assets/images/fj-logo.png" alt="Factory Jadid Logo" class="w-full h-full object-contain" />
+          </div>
+          <div>
+            <span class="block font-display text-lg font-medium text-white">Factory Jadid For Packaging</span>
+            <span class="block font-label text-[10px] tracking-[0.14em] uppercase text-secondary-fixed/80">مصنع جديد للتغليف • Saudi Made</span>
+          </div>
+        </div>
+        <p class="font-sans text-xs text-on-primary-container">
+          © 2026 Factory Jadid For Packaging (FJ). All rights reserved.
+        </p>
+      </div>
+
+      <nav class="flex flex-wrap justify-center gap-6">
+        <a href="#journey-stage" data-jump="beat-harvest" class="font-label text-[11px] tracking-[0.1em] uppercase text-secondary-fixed hover:text-white transition-colors">The Journey</a>
+        <a href="#formats" data-jump="formats" class="font-label text-[11px] tracking-[0.1em] uppercase text-on-primary-container hover:text-white transition-colors">Formats</a>
+        <a href="#customizer" data-jump="customizer" class="font-label text-[11px] tracking-[0.1em] uppercase text-on-primary-container hover:text-white transition-colors">Custom Branding</a>
+        <a href="#samples" data-jump="samples" class="font-label text-[11px] tracking-[0.1em] uppercase text-on-primary-container hover:text-white transition-colors">Request Sample Box</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Zero-Glitch Scroll Cinema & Studio Engine -->
+  <script src="app.js"></script>
+</body>
+</html>
