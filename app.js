@@ -18,7 +18,6 @@ function frameUrl(index) {
 const stage = document.getElementById('journey-stage');
 const canvas = document.getElementById('scroll-canvas');
 const ctx = canvas ? canvas.getContext('2d', { alpha: false }) : null;
-const heroSharpBackdrop = document.getElementById('hero-sharp-backdrop');
 
 const progressFill = document.getElementById('cinema-progress-fill');
 const frameReadout = document.getElementById('cinema-frame-readout');
@@ -80,7 +79,7 @@ let canvasWidth = 0;
 let canvasHeight = 0;
 let lastCssWidth = 0;
 let lastCssHeight = 0;
-let lastDrawnFrameIndex = -1;
+let lastDrawnFloat = -1;
 
 let targetProgress = 0;
 let smoothProgress = 0;
@@ -120,8 +119,8 @@ function resizeCanvas(force) {
   canvas.height = h;
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = 'high';
-  lastDrawnFrameIndex = -1;
-  drawFrameForIndex(getCurrentFrameIndex(), true);
+  lastDrawnFloat = -1;
+  drawInterpolatedFrame(getExactFrame(), true);
 }
 
 function getBestAvailableFrame(desiredIndex) {
@@ -135,7 +134,7 @@ function getBestAvailableFrame(desiredIndex) {
   return -1;
 }
 
-function drawCoverImage(img) {
+function drawCoverImage(img, alpha) {
   if (!ctx || !img || !img.naturalWidth || !img.naturalHeight) return;
   const iw = img.naturalWidth;
   const ih = img.naturalHeight;
@@ -152,38 +151,27 @@ function drawCoverImage(img) {
     drawH = cw / imgAspect;
     offsetX = 0;
     offsetY = (ch - drawH) * 0.5;
-  } else if (canvasAspect < 0.78) {
-    // Portrait phone optimization: avoid extreme 3.5x zoom sloppiness by smart balanced framing
-    // Shows crisp cinema frame cleanly in upper-middle stage above the bottom editorial plate
-    ctx.fillStyle = '#111315';
-    ctx.fillRect(0, 0, cw, ch);
-
-    const targetHeight = ch * 0.68;
-    drawH = targetHeight;
-    drawW = targetHeight * imgAspect;
-    // Focus slightly right on the final marble table scene so FJ sachets + coffee stay centered
-    const focalX = smoothProgress > 0.68 ? 0.63 : 0.5;
-    offsetX = (cw - drawW) * focalX;
-    offsetY = ch * 0.1;
   } else {
+    // Unified full-bleed cover on desktop & mobile with smooth continuous Steadicam pan (ZERO hard jumps!)
     drawH = ch;
     drawW = ch * imgAspect;
-    const focalX = smoothProgress > 0.68 ? 0.6 : 0.5;
+    const focalX = 0.5 + 0.14 * smoothstep(0.62, 0.78, smoothProgress);
     offsetX = (cw - drawW) * focalX;
     offsetY = 0;
   }
 
+  ctx.globalAlpha = alpha;
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = 'high';
   ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
 }
 
-const ANCHOR_STEP = 10;
+const ANCHOR_STEP = 8;
 const frameLoading = new Uint8Array(TOTAL_FRAMES + 1);
-const MAX_DECODED_MOBILE = 36;
+const MAX_DECODED_MOBILE = 42;
 
 function isAnchorFrame(idx) {
-  return idx === 1 || idx === TOTAL_FRAMES || idx % ANCHOR_STEP === 0;
+  return idx <= 20 || idx === TOTAL_FRAMES || idx % ANCHOR_STEP === 0;
 }
 
 function evictDistantFramesIfMobile(centerIdx) {
@@ -194,7 +182,6 @@ function evictDistantFramesIfMobile(centerIdx) {
   }
   if (decoded <= MAX_DECODED_MOBILE) return;
 
-  // Evict farthest non-anchor frames from GPU memory (they stay in browser HTTP cache for ~2ms reload)
   const candidates = [];
   for (let i = 1; i <= TOTAL_FRAMES; i++) {
     if (frameReady[i] && !isAnchorFrame(i)) {
@@ -225,22 +212,40 @@ function ensureWindowLoaded(centerIdx) {
   evictDistantFramesIfMobile(centerIdx);
 }
 
-function drawFrameForIndex(desiredIndex, force) {
-  if (!frameReady[desiredIndex] && !frameLoading[desiredIndex]) {
-    ensureWindowLoaded(desiredIndex);
+/**
+ * Optical sub-frame cross-blending: blends floor(exactFrame) and ceil(exactFrame)
+ * continuously so even ultra-slow scrolling out of the hero glides at liquid 60fps!
+ */
+function drawInterpolatedFrame(exactFrame, force) {
+  const clamped = Math.max(1, Math.min(TOTAL_FRAMES, exactFrame));
+  if (!force && Math.abs(clamped - lastDrawnFloat) < 0.015) return;
+
+  const idxA = Math.floor(clamped);
+  const idxB = Math.min(TOTAL_FRAMES, idxA + 1);
+  const frac = clamped - idxA;
+
+  if (!frameReady[idxA] && !frameLoading[idxA]) ensureWindowLoaded(idxA);
+  if (!frameReady[idxB] && !frameLoading[idxB]) ensureWindowLoaded(idxB);
+
+  const bestA = getBestAvailableFrame(idxA);
+  if (bestA === -1) return;
+
+  drawCoverImage(frames[bestA], 1.0);
+
+  if (frac > 0.02 && idxB !== idxA && frameReady[idxB] && frames[idxB] && bestA === idxA) {
+    drawCoverImage(frames[idxB], frac);
   }
-  const bestIndex = getBestAvailableFrame(desiredIndex);
-  if (bestIndex === -1) return;
-  if (!force && bestIndex === lastDrawnFrameIndex) return;
-  const img = frames[bestIndex];
-  if (!img) return;
-  drawCoverImage(img);
-  lastDrawnFrameIndex = bestIndex;
+  ctx.globalAlpha = 1.0;
+  lastDrawnFloat = clamped;
+}
+
+function getExactFrame() {
+  const clamped = Math.max(0, Math.min(1, smoothProgress));
+  return 1 + clamped * (TOTAL_FRAMES - 1);
 }
 
 function getCurrentFrameIndex() {
-  const clamped = Math.max(0, Math.min(1, smoothProgress));
-  return Math.min(TOTAL_FRAMES, Math.max(1, Math.round(clamped * (TOTAL_FRAMES - 1)) + 1));
+  return Math.min(TOTAL_FRAMES, Math.max(1, Math.round(getExactFrame())));
 }
 
 function computeScrollProgress() {
@@ -283,14 +288,6 @@ function updateBeatsAndHUD(progress) {
       activeChapterEn = b.chapterEn;
       activeChapterAr = b.chapterAr;
     }
-  }
-
-  // Smoothly cross-dissolve tack-sharp opening still into WebP scroll frames (0% -> 5%)
-  if (heroSharpBackdrop) {
-    const sharpAlpha = 1 - smoothstep(0.004, 0.055, progress);
-    heroSharpBackdrop.style.opacity = sharpAlpha.toFixed(4);
-    heroSharpBackdrop.style.transform = `scale(${(1 + (1 - sharpAlpha) * 0.025).toFixed(4)}) translateZ(0)`;
-    heroSharpBackdrop.style.visibility = sharpAlpha <= 0.002 ? 'hidden' : 'visible';
   }
 
   if (progressFill) {
@@ -347,7 +344,7 @@ function tick() {
     smoothProgress += diff * ease;
   }
 
-  drawFrameForIndex(getCurrentFrameIndex(), false);
+  drawInterpolatedFrame(getExactFrame(), false);
   updateBeatsAndHUD(smoothProgress);
 
   if (Math.abs(targetProgress - smoothProgress) >= 0.0005) {
@@ -371,20 +368,31 @@ function onScroll() {
    2. Lightweight Keyframe-First WebP Preloader (5.7 MB Total)
    ========================================================================== */
 
+/**
+ * Hero-first sequential preload: loads frames 1..36 strictly in order FIRST so the hero
+ * transition NEVER stalls waiting for frames 2..8, then fills anchor keyframes & remainder.
+ */
 function buildPreloadOrder() {
   const order = [];
   const seen = new Uint8Array(TOTAL_FRAMES + 1);
 
-  order.push(1);
-  seen[1] = 1;
+  // Phase 1: Sequential Hero & Sugarcane Field frames 1..36 (eliminates hero transition stall!)
+  for (let i = 1; i <= Math.min(36, TOTAL_FRAMES); i++) {
+    order.push(i);
+    seen[i] = 1;
+  }
 
-  for (const step of [8, 4, 2, 1]) {
-    for (let i = 1; i <= TOTAL_FRAMES; i += step) {
+  // Phase 2: Evenly spaced anchor keyframes across the rest of the film
+  for (const step of [6, 3, 1]) {
+    for (let i = 37; i <= TOTAL_FRAMES; i += step) {
       if (!seen[i]) {
         order.push(i);
         seen[i] = 1;
       }
     }
+  }
+  if (!seen[TOTAL_FRAMES]) {
+    order.push(TOTAL_FRAMES);
   }
   return order;
 }
@@ -420,7 +428,7 @@ function loadSingleFrame(index, countProgress = true) {
         }
         const cur = getCurrentFrameIndex();
         if (index === 1 || Math.abs(index - cur) <= 3) {
-          drawFrameForIndex(cur, true);
+          drawInterpolatedFrame(getExactFrame(), true);
         }
         evictDistantFramesIfMobile(cur);
         resolve();
@@ -451,7 +459,7 @@ function startFramePreloading() {
 
   const kickOff = () => {
     loadSingleFrame(queue[cursor++]).then(() => {
-      drawFrameForIndex(getCurrentFrameIndex(), true);
+      drawInterpolatedFrame(getExactFrame(), true);
       function worker() {
         if (cursor >= queue.length) return;
         loadSingleFrame(queue[cursor++]).then(worker);
@@ -460,11 +468,8 @@ function startFramePreloading() {
     });
   };
 
-  if ('requestIdleCallback' in window) {
-    window.requestIdleCallback(kickOff, { timeout: 150 });
-  } else {
-    setTimeout(kickOff, 60);
-  }
+  // Start immediately (zero idle delay!) so hero frames 1..36 are warm before the user scrolls
+  kickOff();
 }
 
 /* ==========================================================================
