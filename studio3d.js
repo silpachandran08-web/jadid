@@ -31,6 +31,11 @@ export class FJStudio3D {
     this.bindPointerEvents();
     this.resize();
     this.animate();
+
+    // Redraw crisp canvas text once web fonts finish loading
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => this.redrawTexture());
+    }
   }
 
   initScene() {
@@ -50,7 +55,7 @@ export class FJStudio3D {
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     this.renderer.setSize(w, h);
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    this.renderer.toneMappingExposure = 1.15;
+    this.renderer.toneMappingExposure = 0.92;
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
 
     // Clear fallback content and mount WebGL canvas
@@ -68,20 +73,20 @@ export class FJStudio3D {
     env.dispose();
     pmrem.dispose();
 
-    // Sculptural 3-Point Studio Lighting
-    const keyLight = new THREE.DirectionalLight(0xfffaf2, 2.2);
-    keyLight.position.set(3.5, 4.5, 4.0);
+    // Balanced Sculptural Studio Lighting (never washes out matte white paper!)
+    const keyLight = new THREE.DirectionalLight(0xfffcf7, 1.15);
+    keyLight.position.set(4.5, 4.2, 2.8);
     this.scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0xd9e8f5, 1.15);
-    rimLight.position.set(-4.0, 2.0, -3.5);
+    const rimLight = new THREE.DirectionalLight(0xd9e8f5, 0.95);
+    rimLight.position.set(-4.2, 2.4, -3.2);
     this.scene.add(rimLight);
 
-    const fillLight = new THREE.DirectionalLight(0xf3e4d0, 0.75);
-    fillLight.position.set(-2.5, -2.5, 3.0);
+    const fillLight = new THREE.DirectionalLight(0xf3e8d8, 0.52);
+    fillLight.position.set(-2.5, -2.0, 3.2);
     this.scene.add(fillLight);
 
-    const ambient = new THREE.AmbientLight(0xffffff, 0.4);
+    const ambient = new THREE.AmbientLight(0xffffff, 0.42);
     this.scene.add(ambient);
 
     // Subtle grounded studio contact shadow disc
@@ -144,17 +149,18 @@ export class FJStudio3D {
 
     if (fin === 'obsidian') {
       return {
-        bg: '#141618',
-        bgGrad: '#1e2125',
-        ink: '#f3efe6',
-        subInk: '#c9b489',
-        accent: isBrown ? '#b8864b' : '#2a9aa5',
+        bg: '#131518',
+        bgGrad: '#1d2026',
+        ink: '#fcfbf7',
+        subInk: '#e8d4b0',
+        accent: isBrown ? '#c49252' : '#2ea6b3',
         bandBg: isBrown ? '#7d562d' : '#1b6d77',
         bandText: '#ffffff',
         metalness: 0.25,
-        roughness: 0.38,
-        clearcoat: 0.22,
-        crimpTint: '#0e1012',
+        roughness: 0.42,
+        clearcoat: 0.18,
+        envMapIntensity: 0.85,
+        crimpTint: '#0b0d0f',
       };
     }
 
@@ -162,32 +168,34 @@ export class FJStudio3D {
       return {
         bg: '#9a7e38',
         bgGrad: '#b89b4b',
-        ink: '#17191c',
-        subInk: '#4e5259',
+        ink: '#090b0f',
+        subInk: '#162544',
         accent: isBrown ? '#6d4a26' : '#162544',
         bandBg: isBrown ? '#6d4a26' : '#1d7883',
         bandText: '#ffffff',
-        innerCard: '#faf8f3',
-        metalness: 0.72,
-        roughness: 0.28,
-        clearcoat: 0.45,
+        innerCard: '#f4f1ea',
+        metalness: 0.68,
+        roughness: 0.30,
+        clearcoat: 0.38,
+        envMapIntensity: 0.9,
         crimpTint: '#7a6227',
       };
     }
 
-    // Matte Paper White (default architectural paper)
+    // Matte Paper White — rich cotton paper + deep jet-black ink so hotel name is razor-readable!
     return {
-      bg: '#faf8f4',
-      bgGrad: '#f0ece4',
-      ink: '#13161b',
-      subInk: '#555a61',
-      accent: isBrown ? '#8b6137' : '#1d7883',
-      bandBg: isBrown ? '#8b6137' : '#1d7883',
+      bg: '#f2efe9',
+      bgGrad: '#e7e3da',
+      ink: '#090b0f',
+      subInk: '#162544',
+      accent: isBrown ? '#7d5228' : '#162544',
+      bandBg: isBrown ? '#7d5228' : '#162544',
       bandText: '#ffffff',
-      metalness: 0.04,
-      roughness: 0.68,
-      clearcoat: 0.06,
-      crimpTint: '#e7e2d8',
+      metalness: 0.0,
+      roughness: 0.92,
+      clearcoat: 0.0,
+      envMapIntensity: 0.22,
+      crimpTint: '#ddd8ce',
     };
   }
 
@@ -257,10 +265,10 @@ export class FJStudio3D {
       ctx.lineWidth = 5;
       ctx.stroke();
     } else if (!isBox) {
-      // Crisp hairline architectural perimeter
+      // Crisp high-contrast architectural perimeter
       ctx.strokeStyle = pal.accent;
-      ctx.globalAlpha = 0.45;
-      ctx.lineWidth = 4;
+      ctx.globalAlpha = 0.85;
+      ctx.lineWidth = 6;
       ctx.strokeRect(86, 132, W - 172, H - 264);
       ctx.globalAlpha = 1;
     }
@@ -316,72 +324,71 @@ export class FJStudio3D {
       // Stick & Sachet Layout
       ctx.textAlign = 'center';
 
-      // Top heritage badge
+      // Top heritage badge (crisp bold ink)
       ctx.fillStyle = pal.subInk;
-      ctx.font = '600 24px "IBM Plex Mono", monospace';
-      ctx.fillText('FJ  •  BESPOKE HOSPITALITY', W / 2, 215);
+      ctx.font = '700 28px "IBM Plex Mono", monospace';
+      ctx.fillText('FJ  •  BESPOKE HOSPITALITY', W / 2, 222);
 
       // Optional Uploaded Crest / Logo
-      let textCenterY = 475;
+      let textCenterY = 472;
       if (this.state.logoImage) {
-        const maxLogo = 150;
+        const maxLogo = 152;
         const aspect = this.state.logoImage.width / Math.max(1, this.state.logoImage.height);
         const lw = aspect >= 1 ? maxLogo : maxLogo * aspect;
         const lh = aspect >= 1 ? maxLogo / aspect : maxLogo;
-        ctx.drawImage(this.state.logoImage, (W - lw) / 2, 260, lw, lh);
-        textCenterY = 505;
+        ctx.drawImage(this.state.logoImage, (W - lw) / 2, 258, lw, lh);
+        textCenterY = 508;
       } else {
-        // Minimal architectural FJ geometric rule
-        ctx.strokeStyle = pal.accent;
-        ctx.lineWidth = 4;
-        ctx.beginPath();
-        ctx.moveTo(W / 2 - 58, 325);
-        ctx.lineTo(W / 2 + 58, 325);
-        ctx.stroke();
+        // Bold architectural accent rule
+        ctx.fillStyle = pal.accent;
+        ctx.fillRect(W / 2 - 64, 308, 128, 6);
       }
 
-      // Property Name (auto-wrapped cleanly up to 2 lines)
+      // Property Name — heavy bold high-contrast ink so it pops clearly on white & foil sachets!
       ctx.fillStyle = pal.ink;
       const name = (this.state.brandName || 'Your Hotel Name').trim();
-      const fontSize = isStick ? 68 : 74;
-      ctx.font = `400 ${fontSize}px "Instrument Serif", "IBM Plex Sans Arabic", Georgia, serif`;
-
+      const maxCharsLine = isStick ? 13 : 16;
       const words = name.split(/\s+/);
       let line1 = name;
       let line2 = '';
-      if (words.length > 2 && name.length > 15) {
+      if (words.length >= 2 && name.length > maxCharsLine) {
         const mid = Math.ceil(words.length / 2);
         line1 = words.slice(0, mid).join(' ');
         line2 = words.slice(mid).join(' ');
       }
 
+      const longest = Math.max(line1.length, line2.length);
+      const baseSize = isStick ? 68 : 82;
+      const fontSize = longest > 14 ? Math.round(baseSize * 0.82) : baseSize;
+      ctx.font = `700 ${fontSize}px "Manrope", "IBM Plex Sans Arabic", Georgia, sans-serif`;
+
       if (line2) {
-        ctx.fillText(line1, W / 2, textCenterY - 26);
-        ctx.fillText(line2, W / 2, textCenterY + 52);
+        ctx.fillText(line1, W / 2, textCenterY - 28, W - 210);
+        ctx.fillText(line2, W / 2, textCenterY + 58, W - 210);
       } else {
-        ctx.fillText(line1, W / 2, textCenterY + 14);
+        ctx.fillText(line1, W / 2, textCenterY + 18, W - 210);
       }
 
       // Prominent Color-Coded Sugar Band (Unmistakable White 5g vs Raw Brown 4g visual change!)
       const bandY = 635;
       const bandW = isStick ? 680 : 710;
-      const bandH = 112;
+      const bandH = 114;
       ctx.fillStyle = pal.bandBg;
       ctx.beginPath();
-      ctx.roundRect((W - bandW) / 2, bandY, bandW, bandH, 10);
+      ctx.roundRect((W - bandW) / 2, bandY, bandW, bandH, 8);
       ctx.fill();
 
       ctx.fillStyle = pal.bandText;
-      ctx.font = '600 32px "IBM Plex Mono", monospace';
+      ctx.font = '700 33px "IBM Plex Mono", monospace';
       ctx.fillText(isBrown ? 'RAW BROWN SUGAR  •  4g' : 'PURE WHITE SUGAR  •  5g', W / 2, bandY + 48);
 
-      ctx.font = '500 30px "IBM Plex Sans Arabic", sans-serif';
-      ctx.fillStyle = 'rgba(255,255,255,0.92)';
-      ctx.fillText(isBrown ? 'سكر بني طبيعي  •  ٤ جم' : 'سكر أبيض نقي  •  ٥ جم', W / 2, bandY + 90);
+      ctx.font = '600 32px "IBM Plex Sans Arabic", sans-serif';
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText(isBrown ? 'سكر بني طبيعي  •  ٤ جم' : 'سكر أبيض نقي  •  ٥ جم', W / 2, bandY + 92);
 
-      // Bottom Origin Spec
+      // Bottom Origin Spec (crisp readable dark ink)
       ctx.fillStyle = pal.subInk;
-      ctx.font = '500 22px "IBM Plex Mono", monospace';
+      ctx.font = '600 24px "IBM Plex Mono", monospace';
       ctx.fillText('PACKED BY FACTORY JADID • SAUDI MADE', W / 2, 825);
     }
 
@@ -446,20 +453,22 @@ export class FJStudio3D {
     const frontMat = new THREE.MeshPhysicalMaterial({
       map: this.frontTexture,
       bumpMap: this.paperBump,
-      bumpScale: 0.008,
+      bumpScale: 0.006,
       metalness: pal.metalness,
       roughness: pal.roughness,
       clearcoat: pal.clearcoat,
-      clearcoatRoughness: 0.25,
+      clearcoatRoughness: 0.28,
+      envMapIntensity: pal.envMapIntensity,
     });
 
     const sideMat = new THREE.MeshPhysicalMaterial({
       color: new THREE.Color(pal.bg),
       bumpMap: this.paperBump,
-      bumpScale: 0.006,
+      bumpScale: 0.005,
       metalness: pal.metalness,
       roughness: pal.roughness,
       clearcoat: pal.clearcoat,
+      envMapIntensity: pal.envMapIntensity,
     });
 
     let mesh;

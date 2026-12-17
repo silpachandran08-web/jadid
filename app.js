@@ -110,7 +110,7 @@ function resizeCanvas(force) {
   lastCssWidth = cssW;
   lastCssHeight = cssH;
 
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
   const w = Math.max(1, Math.round(cssW * dpr));
   const h = Math.max(1, Math.round(cssH * dpr));
 
@@ -178,7 +178,57 @@ function drawCoverImage(img) {
   ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
 }
 
+const ANCHOR_STEP = 10;
+const frameLoading = new Uint8Array(TOTAL_FRAMES + 1);
+const MAX_DECODED_MOBILE = 36;
+
+function isAnchorFrame(idx) {
+  return idx === 1 || idx === TOTAL_FRAMES || idx % ANCHOR_STEP === 0;
+}
+
+function evictDistantFramesIfMobile(centerIdx) {
+  if (!isTouchDevice) return;
+  let decoded = 0;
+  for (let i = 1; i <= TOTAL_FRAMES; i++) {
+    if (frameReady[i]) decoded++;
+  }
+  if (decoded <= MAX_DECODED_MOBILE) return;
+
+  // Evict farthest non-anchor frames from GPU memory (they stay in browser HTTP cache for ~2ms reload)
+  const candidates = [];
+  for (let i = 1; i <= TOTAL_FRAMES; i++) {
+    if (frameReady[i] && !isAnchorFrame(i)) {
+      candidates.push({ idx: i, dist: Math.abs(i - centerIdx) });
+    }
+  }
+  candidates.sort((a, b) => b.dist - a.dist);
+  const toDrop = decoded - MAX_DECODED_MOBILE;
+  for (let k = 0; k < toDrop && k < candidates.length; k++) {
+    const id = candidates[k].idx;
+    frames[id] = null;
+    frameReady[id] = 0;
+  }
+}
+
+function ensureWindowLoaded(centerIdx) {
+  const radius = isTouchDevice ? 10 : 14;
+  for (let offset = 0; offset <= radius; offset++) {
+    const fwd = centerIdx + offset;
+    if (fwd >= 1 && fwd <= TOTAL_FRAMES && !frameReady[fwd] && !frameLoading[fwd]) {
+      loadSingleFrame(fwd, false);
+    }
+    const bwd = centerIdx - offset;
+    if (bwd >= 1 && bwd <= TOTAL_FRAMES && !frameReady[bwd] && !frameLoading[bwd]) {
+      loadSingleFrame(bwd, false);
+    }
+  }
+  evictDistantFramesIfMobile(centerIdx);
+}
+
 function drawFrameForIndex(desiredIndex, force) {
+  if (!frameReady[desiredIndex] && !frameLoading[desiredIndex]) {
+    ensureWindowLoaded(desiredIndex);
+  }
   const bestIndex = getBestAvailableFrame(desiredIndex);
   if (bestIndex === -1) return;
   if (!force && bestIndex === lastDrawnFrameIndex) return;
@@ -350,20 +400,29 @@ function updatePreloadUI() {
   }
 }
 
-function loadSingleFrame(index) {
+const frameEverLoaded = new Uint8Array(TOTAL_FRAMES + 1);
+
+function loadSingleFrame(index, countProgress = true) {
+  if (frameReady[index] || frameLoading[index]) return Promise.resolve();
+  frameLoading[index] = 1;
   return new Promise((resolve) => {
     const img = new Image();
     img.decoding = 'async';
     img.onload = () => {
       const done = () => {
+        frameLoading[index] = 0;
         frames[index] = img;
         frameReady[index] = 1;
-        loadedCount++;
-        updatePreloadUI();
+        if (countProgress && !frameEverLoaded[index]) {
+          frameEverLoaded[index] = 1;
+          loadedCount++;
+          updatePreloadUI();
+        }
         const cur = getCurrentFrameIndex();
         if (index === 1 || Math.abs(index - cur) <= 3) {
           drawFrameForIndex(cur, true);
         }
+        evictDistantFramesIfMobile(cur);
         resolve();
       };
       if (typeof img.decode === 'function') {
@@ -373,8 +432,12 @@ function loadSingleFrame(index) {
       }
     };
     img.onerror = () => {
-      loadedCount++;
-      updatePreloadUI();
+      frameLoading[index] = 0;
+      if (countProgress && !frameEverLoaded[index]) {
+        frameEverLoaded[index] = 1;
+        loadedCount++;
+        updatePreloadUI();
+      }
       resolve();
     };
     img.src = frameUrl(index);
@@ -623,7 +686,7 @@ const translations = {
     nav_samples: '04 Samples',
     nav_cta: 'Request Sample Box',
     hero_badge: 'مصنع جديد للتغليف • SAUDI HOSPITALITY PACKAGING',
-    hero_title: 'From Sunlit Cane to Five-Star Tables.',
+    hero_title: 'From Sunlit Cane to <em>Five-Star Tables.</em>',
     hero_subtitle:
       'Precision white & raw brown sugar sticks, square sachets, and tabletop cartons manufactured in Saudi Arabia for luxury hospitality.',
     hero_cta_primary: 'Explore Formats',
@@ -706,7 +769,10 @@ langToggles.forEach((btn) => {
     const dict = isArabic ? translations.ar : translations.en;
     document.querySelectorAll('[data-i18n]').forEach((el) => {
       const key = el.getAttribute('data-i18n');
-      if (dict[key]) el.textContent = dict[key];
+      if (dict[key]) {
+        if (key === 'hero_title' && !isArabic) el.innerHTML = dict[key];
+        else el.textContent = dict[key];
+      }
     });
     updateBeatsAndHUD(smoothProgress);
     updatePreloadUI();

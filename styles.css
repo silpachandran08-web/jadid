@@ -160,14 +160,64 @@ html[dir="rtl"] .font-editorial {
   transform: translateZ(0);
 }
 
-/* Clean neutral photographic scrim (zero muddy green cast) */
+/* Clean neutral photographic scrim — ensures crisp AAA contrast over sunlit green cane */
 .cinema-scrim {
   position: absolute;
   inset: 0;
   z-index: 5;
   pointer-events: none;
   background:
-    linear-gradient(180deg, rgba(17, 19, 21, 0.45) 0%, rgba(17, 19, 21, 0.04) 24%, rgba(17, 19, 21, 0.08) 62%, rgba(17, 19, 21, 0.78) 100%);
+    linear-gradient(
+      180deg,
+      rgba(11, 13, 16, 0.56) 0%,
+      rgba(11, 13, 16, 0.22) 30%,
+      rgba(11, 13, 16, 0.66) 62%,
+      rgba(11, 13, 16, 0.92) 100%
+    ),
+    radial-gradient(
+      ellipse 85% 75% at 22% 74%,
+      rgba(11, 13, 16, 0.78) 0%,
+      rgba(11, 13, 16, 0.35) 52%,
+      rgba(11, 13, 16, 0) 82%
+    );
+}
+
+html[dir="rtl"] .cinema-scrim {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(11, 13, 16, 0.56) 0%,
+      rgba(11, 13, 16, 0.22) 30%,
+      rgba(11, 13, 16, 0.66) 62%,
+      rgba(11, 13, 16, 0.92) 100%
+    ),
+    radial-gradient(
+      ellipse 85% 75% at 78% 74%,
+      rgba(11, 13, 16, 0.78) 0%,
+      rgba(11, 13, 16, 0.35) 52%,
+      rgba(11, 13, 16, 0) 82%
+    );
+}
+
+/* Premium high-contrast hero typography tokens */
+.hero-eyebrow {
+  color: #e9d9be;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.6);
+}
+
+.hero-headline {
+  color: #fcfbf7;
+  text-shadow: 0 4px 28px rgba(0, 0, 0, 0.58), 0 1px 4px rgba(0, 0, 0, 0.45);
+}
+
+.hero-headline em {
+  font-style: italic;
+  color: #e8d4b0;
+}
+
+.hero-subcopy {
+  color: #ece9e2;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.55);
 }
 
 /* Narrative Beats Layer */
