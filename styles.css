@@ -1,82 +1,120 @@
 /* ==========================================================================
-   Factory Jadid For Packaging (FJ) — Botanical Atelier Design System
-   Cinematic Scrollytelling & Luxury Hospitality B2B Stylesheet
+   Factory Jadid For Packaging (FJ) — Swiss Architectural Packaging Identity
+   Authentic palette grounded directly in FJ's physical logo & cartons.
    ========================================================================== */
 
 :root {
-  /* Botanical Atelier Palette */
-  --surface: #fcf9f3;
-  --surface-low: #f6f3ed;
-  --surface-high: #ebe8e2;
-  --linen: #ede6da;
-  --alabaster: #f7f4ee;
-  --botanical-dark: #07241a;
-  --botanical-charcoal: #171d1a;
-  --emerald: #1e3a2f;
-  --emerald-deep: #032017;
-  --demerara-gold: #c49a52;
-  --gold-soft: #ffdeab;
-  --gold-dim: #edbf73;
-  --warm-sand: #d6c7b2;
-  --deep-navy: #1a2744;
-  --packaging-teal: #2b7f8c;
-  --burnt-orange: #e85d04;
-  --ink-primary: #1c1c18;
-  --ink-muted: #5a625d;
-  --outline-hairline: rgba(23, 29, 26, 0.12);
-  --glass-dark: rgba(7, 36, 26, 0.68);
-  --glass-border: rgba(255, 222, 171, 0.22);
+  --paper: #fafaf8;
+  --board: #f1efea;
+  --hairline: #dfddd6;
+  --ink: #111315;
+  --ink-muted: #575b61;
+  --fj-navy: #162544;
+  --fj-teal: #1d7883;
+  --fj-orange: #e05a12;
+  --fj-kraft: #8b6137;
+  --obsidian: #111315;
+  --obsidian-panel: #191c20;
+  --obsidian-line: rgba(255, 255, 255, 0.12);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
 }
 
 html {
-  scroll-behavior: smooth;
-  background-color: var(--botanical-dark);
+  background-color: var(--obsidian);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 body {
-  background-color: var(--surface);
-  color: var(--ink-primary);
+  margin: 0;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
   overflow-x: hidden;
 }
 
-/* Arabic typography pairing when RTL active */
-html[dir="rtl"] body,
-.font-arabic {
-  font-family: "Tajawal", "Plus Jakarta Sans", sans-serif;
+/* Typography Hierarchy */
+.font-editorial {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-weight: 400;
 }
 
-html[dir="rtl"] h1,
-html[dir="rtl"] h2,
-html[dir="rtl"] h3,
-html[dir="rtl"] .font-serif-editorial {
-  font-family: "Tajawal", "Playfair Display", serif;
-  letter-spacing: 0 !important;
+.font-ui {
+  font-family: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
-/* Editorial Display & Serif Helpers */
-.font-serif-editorial {
-  font-family: "Playfair Display", Georgia, serif;
-}
-
-.font-sans-body {
-  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-}
-
-.font-tech-label {
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+.font-mono-spec {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
   text-transform: uppercase;
 }
 
+html[dir="rtl"] body {
+  font-family: "IBM Plex Sans Arabic", "Manrope", sans-serif;
+}
+
+html[dir="rtl"] .font-editorial {
+  font-family: "IBM Plex Sans Arabic", "Instrument Serif", serif;
+  font-weight: 500;
+  letter-spacing: 0 !important;
+}
+
 /* ==========================================================================
-   Sticky Scrollytelling Cinema Stage
+   Architectural Top Header (Crisp 1px bottom rule, zero bubbly pills)
+   ========================================================================== */
+
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  background: rgba(250, 250, 248, 0.94);
+  border-bottom: 1px solid var(--hairline);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.site-header.on-cinema {
+  background: rgba(17, 19, 21, 0.72);
+  border-bottom-color: rgba(255, 255, 255, 0.12);
+}
+
+.site-header .hdr-brand { color: var(--fj-navy); }
+.site-header .hdr-sub { color: var(--ink-muted); }
+.site-header .hdr-link { color: var(--ink-muted); }
+.site-header .hdr-link:hover { color: var(--ink); }
+.site-header .hdr-lang { color: var(--ink); border-color: var(--hairline); }
+.site-header .hdr-lang:hover { border-color: var(--ink); }
+.site-header .hdr-cta { background: var(--fj-navy); color: #ffffff; }
+.site-header .hdr-cta:hover { background: var(--ink); }
+.site-header .hdr-menu { color: var(--ink); }
+
+.site-header.on-cinema .hdr-brand { color: #ffffff; }
+.site-header.on-cinema .hdr-sub { color: rgba(255, 255, 255, 0.6); }
+.site-header.on-cinema .hdr-link { color: rgba(255, 255, 255, 0.76); }
+.site-header.on-cinema .hdr-link:hover { color: #ffffff; }
+.site-header.on-cinema .hdr-lang { color: #ffffff; border-color: rgba(255, 255, 255, 0.25); }
+.site-header.on-cinema .hdr-lang:hover { border-color: #ffffff; }
+.site-header.on-cinema .hdr-cta { background: #ffffff; color: var(--obsidian); }
+.site-header.on-cinema .hdr-cta:hover { background: #e8e6e0; }
+.site-header.on-cinema .hdr-menu { color: #ffffff; }
+
+/* ==========================================================================
+   Silky-Smooth Sticky Scroll Cinema (Desktop + Mobile-Tuned)
    ========================================================================== */
 
 .journey-stage {
   position: relative;
-  height: 620vh;
-  background-color: var(--emerald-deep);
+  height: 480vh;
+  background-color: var(--obsidian);
 }
 
 .journey-sticky {
@@ -84,10 +122,19 @@ html[dir="rtl"] .font-serif-editorial {
   top: 0;
   width: 100%;
   height: 100vh;
-  height: 100dvh;
   overflow: hidden;
-  background-color: var(--emerald-deep);
+  background-color: var(--obsidian);
   isolation: isolate;
+}
+
+/* Mobile-tuned shorter scroll track & locked svh viewport (eliminates iOS address-bar jump!) */
+@media (max-width: 767px) {
+  .journey-stage {
+    height: 340svh;
+  }
+  .journey-sticky {
+    height: 100svh;
+  }
 }
 
 #scroll-canvas {
@@ -96,13 +143,10 @@ html[dir="rtl"] .font-serif-editorial {
   width: 100%;
   height: 100%;
   display: block;
-  background-color: var(--emerald-deep);
+  background-color: var(--obsidian);
   transform: translateZ(0);
-  will-change: contents;
-  image-rendering: auto;
 }
 
-/* Tack-sharp HD opening hero image that cross-dissolves seamlessly into the scroll film */
 #hero-sharp-backdrop {
   position: absolute;
   inset: 0;
@@ -116,29 +160,14 @@ html[dir="rtl"] .font-serif-editorial {
   transform: translateZ(0);
 }
 
-/* Subtle cinematic edge & bottom vignette so floating glass typography stays razor-legible without dulling crystal clarity */
-.cinema-vignette {
+/* Clean neutral photographic scrim (zero muddy green cast) */
+.cinema-scrim {
   position: absolute;
   inset: 0;
-  pointer-events: none;
   z-index: 5;
-  background:
-    linear-gradient(180deg, rgba(3, 32, 23, 0.52) 0%, rgba(3, 32, 23, 0.08) 22%, rgba(3, 32, 23, 0.06) 72%, rgba(3, 32, 23, 0.72) 100%),
-    radial-gradient(ellipse at center, rgba(3, 32, 23, 0) 52%, rgba(3, 32, 23, 0.42) 100%);
-}
-
-/* Left editorial readability scrim that smoothly modulates per beat */
-.cinema-scrim-left {
-  position: absolute;
-  inset: 0;
   pointer-events: none;
-  z-index: 6;
-  background: linear-gradient(90deg, rgba(3, 32, 23, 0.72) 0%, rgba(3, 32, 23, 0.36) 40%, rgba(3, 32, 23, 0) 70%);
-  transition: opacity 0.35s ease;
-}
-
-html[dir="rtl"] .cinema-scrim-left {
-  background: linear-gradient(270deg, rgba(3, 32, 23, 0.72) 0%, rgba(3, 32, 23, 0.36) 40%, rgba(3, 32, 23, 0) 70%);
+  background:
+    linear-gradient(180deg, rgba(17, 19, 21, 0.45) 0%, rgba(17, 19, 21, 0.04) 24%, rgba(17, 19, 21, 0.08) 62%, rgba(17, 19, 21, 0.78) 100%);
 }
 
 /* Narrative Beats Layer */
@@ -149,9 +178,8 @@ html[dir="rtl"] .cinema-scrim-left {
   pointer-events: none;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   opacity: 0;
-  transform: translate3d(0, 28px, 0);
+  transform: translate3d(0, 18px, 0);
   will-change: opacity, transform;
 }
 
@@ -159,223 +187,144 @@ html[dir="rtl"] .cinema-scrim-left {
   pointer-events: auto;
 }
 
-/* Frosted Glass Botanical Atelier Card */
-.glass-card-dark {
-  background: rgba(7, 36, 26, 0.68);
-  backdrop-filter: blur(18px) saturate(135%);
-  -webkit-backdrop-filter: blur(18px) saturate(135%);
-  border: 1px solid rgba(255, 222, 171, 0.22);
-  box-shadow: 0 24px 60px -16px rgba(0, 0, 0, 0.45);
+/* Architectural Matte Editorial Plate (sharp 2px radius, 1px hairline — NOT blurry AI glass) */
+.editorial-plate {
+  background: rgba(17, 19, 21, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-left: 2px solid var(--fj-orange);
+  border-radius: 2px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 
-.glass-pill-dark {
-  background: rgba(7, 36, 26, 0.56);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 222, 171, 0.25);
+html[dir="rtl"] .editorial-plate {
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+  border-right: 2px solid var(--fj-orange);
 }
 
-.glass-nav {
-  background: rgba(252, 249, 243, 0.86);
-  backdrop-filter: blur(16px) saturate(140%);
-  -webkit-backdrop-filter: blur(16px) saturate(140%);
-  border: 1px solid rgba(214, 199, 178, 0.7);
-  box-shadow: 0 12px 32px -10px rgba(23, 29, 26, 0.1);
-  transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease;
+/* Preload Indicator */
+.preload-indicator {
+  transition: opacity 0.4s ease;
 }
-
-.glass-nav.on-dark {
-  background: rgba(7, 36, 26, 0.68);
-  border-color: rgba(255, 222, 171, 0.22);
-  box-shadow: 0 12px 32px -10px rgba(0, 0, 0, 0.35);
-}
-
-/* Explicit deterministic nav contrast on light vs dark sections */
-.glass-nav.on-dark .nav-brand-name { color: #ffffff; }
-.glass-nav:not(.on-dark) .nav-brand-name { color: #111f3b; }
-
-.glass-nav.on-dark .nav-brand-sub { color: rgba(255, 222, 171, 0.88); }
-.glass-nav:not(.on-dark) .nav-brand-sub { color: #7a5816; }
-
-.glass-nav.on-dark .nav-link { color: rgba(255, 255, 255, 0.86); }
-.glass-nav.on-dark .nav-link:hover { color: #ffdeab; }
-.glass-nav:not(.on-dark) .nav-link { color: #424844; }
-.glass-nav:not(.on-dark) .nav-link:hover { color: #07241a; }
-
-.glass-nav.on-dark .nav-lang { border-color: rgba(255, 255, 255, 0.28); color: rgba(255, 255, 255, 0.92); }
-.glass-nav.on-dark .nav-lang:hover { border-color: #ffdeab; color: #ffdeab; }
-.glass-nav:not(.on-dark) .nav-lang { border-color: #c1c8c3; color: #424844; }
-.glass-nav:not(.on-dark) .nav-lang:hover { border-color: #07241a; color: #07241a; }
-
-.glass-nav.on-dark .nav-cta { background-color: #ffdeab; color: #271900; }
-.glass-nav.on-dark .nav-cta:hover { background-color: #edbf73; }
-.glass-nav:not(.on-dark) .nav-cta { background-color: #07241a; color: #ffffff; }
-.glass-nav:not(.on-dark) .nav-cta:hover { background-color: #1e3a2f; }
-
-.glass-nav.on-dark .nav-menu-icon { color: #ffffff; }
-.glass-nav:not(.on-dark) .nav-menu-icon { color: #07241a; }
-
-/* Frame Preload Progress Bar */
-.preload-toast {
-  transition: opacity 0.45s ease, transform 0.45s ease;
-}
-
-.preload-toast.is-done {
+.preload-indicator.is-done {
   opacity: 0;
-  transform: translateY(-8px);
   pointer-events: none;
 }
 
-/* Subtle Scroll Cue Pulse */
-@keyframes scrollLineDrop {
-  0% {
-    transform: translateY(-100%);
-    opacity: 0;
-  }
-  30% {
-    opacity: 1;
-  }
-  70% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(100%);
-    opacity: 0;
-  }
-}
-
-.scroll-cue-bar::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, transparent 0%, #ffdeab 50%, transparent 100%);
-  animation: scrollLineDrop 2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
-}
-
 /* ==========================================================================
-   Crisp Editorial Product Photography Framing
+   Crisp Editorial Product Photography
    ========================================================================== */
 
-.editorial-photo-frame {
+.photo-frame {
   position: relative;
   overflow: hidden;
-  background-color: var(--linen);
+  background-color: var(--board);
+  border: 1px solid var(--hairline);
 }
 
-.editorial-photo-frame img {
+.photo-frame img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: transform;
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.editorial-card:hover .editorial-photo-frame img {
-  transform: scale(1.035);
+.format-card:hover .photo-frame img {
+  transform: scale(1.03);
 }
 
 /* ==========================================================================
-   Realistic Tactile 3D Packet Mockup Studio
+   Real-Time WebGL 3D Studio & Bulletproof Interactive Controls (Mobile + Desktop)
    ========================================================================== */
 
-.mockup-stage {
-  perspective: 1100px;
-}
-
-.packet-3d {
+.studio-viewport {
   position: relative;
-  transform-style: preserve-3d;
-  transition:
-    width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-    height 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-    background 0.4s ease,
-    color 0.4s ease,
-    border-color 0.4s ease,
-    transform 0.25s ease-out,
-    box-shadow 0.4s ease;
-  box-shadow:
-    0 28px 60px -16px rgba(0, 0, 0, 0.65),
-    0 8px 20px -6px rgba(0, 0, 0, 0.35),
-    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  width: 100%;
+  height: 440px;
+  background:
+    radial-gradient(circle at 50% 42%, #242830 0%, #14171b 70%, #0e1013 100%);
+  border: 1px solid var(--obsidian-line);
+  border-radius: 2px;
+  overflow: hidden;
+  cursor: grab;
 }
 
-/* Crimped top & bottom seal texture */
-.packet-crimp-top,
-.packet-crimp-bottom {
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 13px;
-  pointer-events: none;
-  background-image: repeating-linear-gradient(
-    90deg,
-    rgba(0, 0, 0, 0.08) 0px,
-    rgba(0, 0, 0, 0.08) 2px,
-    rgba(255, 255, 255, 0.14) 2px,
-    rgba(255, 255, 255, 0.14) 4px
-  );
+.studio-viewport:active {
+  cursor: grabbing;
 }
 
-.packet-crimp-top {
-  top: 0;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+@media (max-width: 767px) {
+  .studio-viewport {
+    height: 360px;
+  }
 }
 
-.packet-crimp-bottom {
-  bottom: 0;
-  border-top: 1px solid rgba(0, 0, 0, 0.08);
+/* Explicit deterministic control buttons (zero Tailwind CDN dynamic class failures!) */
+.studio-opt {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 2px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.03);
+  color: rgba(255, 255, 255, 0.78);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
 }
 
-/* Subtle diagonal foil highlight sheen */
-.packet-sheen {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(
-    125deg,
-    rgba(255, 255, 255, 0.24) 0%,
-    rgba(255, 255, 255, 0.05) 32%,
-    rgba(0, 0, 0, 0.05) 60%,
-    rgba(255, 255, 255, 0.14) 100%
-  );
+.studio-opt:hover {
+  border-color: rgba(255, 255, 255, 0.45);
+  color: #ffffff;
 }
 
-/* Finish Material Presets */
-.packet-finish-matte {
-  background: linear-gradient(145deg, #ffffff 0%, #f5f1e8 60%, #ebe5d9 100%);
-  color: #1c1c18;
-  border: 1px solid rgba(28, 28, 24, 0.14);
+.studio-opt.is-active {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #111315;
+  font-weight: 600;
 }
 
-.packet-finish-olive {
-  background: linear-gradient(135deg, #9b842b 0%, #b79f3e 32%, #7d6819 72%, #a68d2e 100%);
-  color: #fffaf0;
-  border: 1px solid rgba(255, 222, 171, 0.45);
+.studio-opt.is-active-brown {
+  background: var(--fj-kraft);
+  border-color: var(--fj-kraft);
+  color: #ffffff;
+  font-weight: 600;
 }
 
-.packet-finish-olive .packet-inner-label {
-  background: rgba(252, 249, 243, 0.94);
-  color: #1c1c18;
-  border: 1px solid rgba(28, 28, 24, 0.22);
-  border-radius: 6px;
-  padding: 0.75rem 0.65rem;
+.studio-opt.is-active-teal {
+  background: var(--fj-teal);
+  border-color: var(--fj-teal);
+  color: #ffffff;
+  font-weight: 600;
 }
 
-.packet-finish-black {
-  background: linear-gradient(145deg, #1b1e1c 0%, #0e1110 52%, #191c1a 100%);
-  color: #f3ce7b;
-  border: 1px solid rgba(243, 206, 123, 0.35);
+.swatch-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  flex-shrink: 0;
 }
 
 /* ==========================================================================
-   Scroll-Reveal Polish for Editorial Sections Below the Film
+   Scroll-Reveal & Right Rail
    ========================================================================== */
 
 .reveal-up {
   opacity: 0;
-  transform: translate3d(0, 26px, 0);
-  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translate3d(0, 20px, 0);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .reveal-up.is-visible {
@@ -383,20 +332,25 @@ html[dir="rtl"] .cinema-scrim-left {
   transform: translate3d(0, 0, 0);
 }
 
-/* Right-side Floating Chapter Progress Rail */
-.rail-item .rail-dot {
-  transition: transform 0.28s ease, background-color 0.28s ease, border-color 0.28s ease;
+.rail-item .rail-tick {
+  width: 12px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.35);
+  transition: width 0.25s ease, background-color 0.25s ease;
 }
 
-.rail-item.is-active .rail-dot {
-  transform: scale(1.45);
-  background-color: var(--gold-soft);
-  border-color: var(--gold-soft);
+.rail-item.is-active .rail-tick {
+  width: 26px;
+  background: var(--fj-orange);
 }
 
 .rail-item.is-active .rail-label {
   opacity: 1 !important;
-  color: var(--gold-soft);
+  color: #ffffff;
+}
+
+.rail-on-light .rail-tick {
+  background: rgba(17, 19, 21, 0.25);
 }
 
 .rail-on-light .rail-label {
@@ -404,19 +358,14 @@ html[dir="rtl"] .cinema-scrim-left {
 }
 
 .rail-on-light .rail-item.is-active .rail-label {
-  color: var(--botanical-dark);
+  color: var(--ink);
 }
 
-.rail-on-light .rail-item.is-active .rail-dot {
-  background-color: var(--demerara-gold);
-  border-color: var(--demerara-gold);
+.rail-on-light .rail-item.is-active .rail-tick {
+  background: var(--fj-orange);
 }
 
-/* Reduced Motion Respect */
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
   .reveal-up {
     opacity: 1;
     transform: none;
